@@ -18,7 +18,7 @@ public class ModItemModelProvider extends ItemModelProvider {
 
 	@Override
 	protected void registerModels() {
-		ARMORS.forEach((resourceLocation, itemRegistryObject) -> {
+		ARMORS.forEach((resourceLocation, itemDeferred) -> {
 			if (existingFileHelper.exists(itemLoc(resourceLocation), ModelProvider.TEXTURE)) {
 				generated(resourceLocation.getPath(), itemLoc(resourceLocation));
 			} else {
