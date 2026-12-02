@@ -1,25 +1,20 @@
 package net.firefoxsalesman.dungeonsgear.registry;
 
-import net.minecraft.core.particles.ParticleType;
+import dev.obscuria.fragmentum.api.registry.Deferred;
+import net.firefoxsalesman.dungeonsgear.DungeonsGear;
+import net.firefoxsalesman.dungeonsgear.utilities.GeneralHelper;
 import net.minecraft.core.particles.SimpleParticleType;
-import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.registries.DeferredRegister;
-import net.minecraftforge.registries.ForgeRegistries;
-import net.minecraftforge.registries.RegistryObject;
-
-import static net.firefoxsalesman.dungeonsgear.DungeonsGear.MOD_ID;
+import net.minecraft.core.registries.Registries;
 
 public class ParticleInit {
-	private static final DeferredRegister<ParticleType<?>> PARTICLES = DeferredRegister
-			.create(ForgeRegistries.PARTICLE_TYPES, MOD_ID);
+	public static final Deferred<SimpleParticleType> SOUL_DUST = registerParticle("soul_dust");
 
-	public static final RegistryObject<SimpleParticleType> SOUL_DUST = makeParticle("soul_dust");
-
-	public static void register(IEventBus eventBus) {
-		PARTICLES.register(eventBus);
+	private static Deferred<SimpleParticleType> registerParticle(String name) {
+		return DungeonsGear.REGISTRAR.register(Registries.PARTICLE_TYPE, GeneralHelper.modLoc(name),
+				() -> new SimpleParticleType(true)).as();
 	}
 
-	private static RegistryObject<SimpleParticleType> makeParticle(String name) {
-		return PARTICLES.register(name, () -> new SimpleParticleType(true));
+	public static void init() {
+
 	}
 }

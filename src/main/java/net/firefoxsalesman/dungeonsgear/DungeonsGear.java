@@ -63,7 +63,7 @@ public class DungeonsGear {
 
 		new DungeonsGearConfig();
 		PROXY = DistExecutor.safeRunForDist(() -> ClientProxy::new, () -> CommonProxy::new);
-		ParticleInit.register(modEventBus);
+		ParticleInit.init();
 		GearCapabilities.setupCapabilities();
 		AttributeInit.register(modEventBus);
 		SoundEventInit.init();
