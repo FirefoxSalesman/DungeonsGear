@@ -1,5 +1,6 @@
 package net.firefoxsalesman.dungeonsgear.registry;
 
+import net.firefoxsalesman.dungeonsgear.DungeonsGear;
 import net.firefoxsalesman.dungeonsgear.items.ArrowBundleItem;
 import net.firefoxsalesman.dungeonsgear.items.CustomArmorMaterial;
 import net.firefoxsalesman.dungeonsgear.items.armor.FreezingResistanceArmorGear;
@@ -43,6 +44,7 @@ import net.firefoxsalesman.dungeonsgear.items.artifacts.beacon.EyeOfTheGuardianI
 import net.firefoxsalesman.dungeonsgear.items.melee.ShearsGear;
 import net.firefoxsalesman.dungeonsgear.items.melee.StaffGear;
 import net.firefoxsalesman.dungeonsgear.items.ranged.crossbows.DualCrossbowGear;
+import net.firefoxsalesman.dungeonsgear.utilities.GeneralHelper;
 
 import static net.firefoxsalesman.dungeonsgear.utilities.GeneralHelper.modLoc;
 import net.firefoxsalesman.dungeonslibs.items.gearconfig.ArmorGear;
@@ -51,301 +53,300 @@ import net.firefoxsalesman.dungeonslibs.items.gearconfig.BowGear;
 import net.firefoxsalesman.dungeonslibs.items.gearconfig.CrossbowGear;
 import net.firefoxsalesman.dungeonslibs.items.gearconfig.MeleeGear;
 import net.firefoxsalesman.dungeonslibs.utils.ResourceLocationHelper;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ArmorItem.Type;
 import net.minecraft.world.item.ArmorMaterials;
 import net.minecraft.world.item.Item;
-import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.registries.DeferredRegister;
-import net.minecraftforge.registries.ForgeRegistries;
-import net.minecraftforge.registries.RegistryObject;
 
-import static net.firefoxsalesman.dungeonsgear.DungeonsGear.MOD_ID;
-
+import java.util.ArrayList;
 import java.util.Collection;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
-import java.util.function.Supplier;
+
+import dev.obscuria.fragmentum.api.registry.Deferred;
+import kotlin.jvm.functions.Function0;
 
 public class ItemInit {
-	public static final Map<ResourceLocation, RegistryObject<Item>> ARMORS = new HashMap<>();
-	private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, MOD_ID);
-	public static final Map<ResourceLocation, RegistryObject<Item>> MELEE_WEAPONS = new HashMap<>();
-	public static final Map<ResourceLocation, RegistryObject<Item>> RANGED_WEAPONS = new HashMap<>();
-	public static final Map<ResourceLocation, RegistryObject<Item>> ARTIFACTS = new HashMap<>();
+	public static final Map<ResourceLocation, Deferred<Item>> ARMORS = new HashMap<>();
+	private static final List<Deferred<Item>> ITEMS = new ArrayList<>();
+	public static final Map<ResourceLocation, Deferred<Item>> MELEE_WEAPONS = new HashMap<>();
+	public static final Map<ResourceLocation, Deferred<Item>> RANGED_WEAPONS = new HashMap<>();
+	public static final Map<ResourceLocation, Deferred<Item>> ARTIFACTS = new HashMap<>();
 	private static Item.Properties PROPERTIES = new Item.Properties();
-	private static Supplier<Item> meleeSupplier = () -> new MeleeGear(PROPERTIES);
-	private static Supplier<Item> staffSupplier = () -> new StaffGear(PROPERTIES);
-	private static Supplier<Item> axeSupplier = () -> new AxeGear(PROPERTIES);
+	private static Function0<Item> meleeSupplier = () -> new MeleeGear(PROPERTIES);
+	private static Function0<Item> staffSupplier = () -> new StaffGear(PROPERTIES);
+	private static Function0<Item> axeSupplier = () -> new AxeGear(PROPERTIES);
 
 	// DPS 9.6 (19.2), crits once per 2.5 (1.25) seconds
-	public static final RegistryObject<Item> DAGGER = registerMeleeWeapon("dagger", meleeSupplier);
-	public static final RegistryObject<Item> FANG_OF_FROST = registerMeleeWeapon("fang_of_frost", meleeSupplier);
-	public static final RegistryObject<Item> MOON_DAGGER = registerMeleeWeapon("moon_dagger", meleeSupplier);
-	public static final RegistryObject<Item> SHEAR_DAGGER = registerMeleeWeapon("shear_dagger",
+	public static final Deferred<Item> DAGGER = registerMeleeWeapon("dagger", meleeSupplier);
+	public static final Deferred<Item> FANG_OF_FROST = registerMeleeWeapon("fang_of_frost", meleeSupplier);
+	public static final Deferred<Item> MOON_DAGGER = registerMeleeWeapon("moon_dagger", meleeSupplier);
+	public static final Deferred<Item> SHEAR_DAGGER = registerMeleeWeapon("shear_dagger",
 			() -> new ShearsGear(new Item.Properties()));
 	// DPS 10 (20), crits once per 3 (1.5) seconds
-	public static final RegistryObject<Item> SICKLE = registerMeleeWeapon("sickle", meleeSupplier);
-	public static final RegistryObject<Item> NIGHTMARES_BITE = registerMeleeWeapon("nightmares_bite",
+	public static final Deferred<Item> SICKLE = registerMeleeWeapon("sickle", meleeSupplier);
+	public static final Deferred<Item> NIGHTMARES_BITE = registerMeleeWeapon("nightmares_bite",
 			meleeSupplier);
-	public static final RegistryObject<Item> THE_LAST_LAUGH = registerMeleeWeapon("the_last_laugh", meleeSupplier);
+	public static final Deferred<Item> THE_LAST_LAUGH = registerMeleeWeapon("the_last_laugh", meleeSupplier);
 	// DPS 9.6/8 (19.2/16), crits once per 2.92/1 (1.46/0.5) seconds
-	public static final RegistryObject<Item> GAUNTLET = registerMeleeWeapon("gauntlet", meleeSupplier);
-	public static final RegistryObject<Item> FIGHTERS_BINDING = registerMeleeWeapon("fighters_binding",
+	public static final Deferred<Item> GAUNTLET = registerMeleeWeapon("gauntlet", meleeSupplier);
+	public static final Deferred<Item> FIGHTERS_BINDING = registerMeleeWeapon("fighters_binding",
 			meleeSupplier);
-	public static final RegistryObject<Item> MAULER = registerMeleeWeapon("mauler", meleeSupplier);
-	public static final RegistryObject<Item> SOUL_FIST = registerMeleeWeapon("soul_fist", meleeSupplier);
+	public static final Deferred<Item> MAULER = registerMeleeWeapon("mauler", meleeSupplier);
+	public static final Deferred<Item> SOUL_FIST = registerMeleeWeapon("soul_fist", meleeSupplier);
 
 	// DPS 8, crits once per 3.5 seconds
-	public static final RegistryObject<Item> RAPIER = registerMeleeWeapon("rapier", meleeSupplier);
-	public static final RegistryObject<Item> BEE_STINGER = registerMeleeWeapon("bee_stinger", meleeSupplier);
-	public static final RegistryObject<Item> FREEZING_FOIL = registerMeleeWeapon("freezing_foil", meleeSupplier);
+	public static final Deferred<Item> RAPIER = registerMeleeWeapon("rapier", meleeSupplier);
+	public static final Deferred<Item> BEE_STINGER = registerMeleeWeapon("bee_stinger", meleeSupplier);
+	public static final Deferred<Item> FREEZING_FOIL = registerMeleeWeapon("freezing_foil", meleeSupplier);
 
 	// DPS 9.1, crits once per 1.53 seconds
-	public static final RegistryObject<Item> SOUL_SCYTHE = registerMeleeWeapon("soul_scythe", meleeSupplier);
-	public static final RegistryObject<Item> FROST_SCYTHE = registerMeleeWeapon("frost_scythe", meleeSupplier);
-	public static final RegistryObject<Item> SKULL_SCYTHE = registerMeleeWeapon("skull_scythe", meleeSupplier);
-	public static final RegistryObject<Item> JAILORS_SCYTHE = registerMeleeWeapon("jailors_scythe", meleeSupplier);
+	public static final Deferred<Item> SOUL_SCYTHE = registerMeleeWeapon("soul_scythe", meleeSupplier);
+	public static final Deferred<Item> FROST_SCYTHE = registerMeleeWeapon("frost_scythe", meleeSupplier);
+	public static final Deferred<Item> SKULL_SCYTHE = registerMeleeWeapon("skull_scythe", meleeSupplier);
+	public static final Deferred<Item> JAILORS_SCYTHE = registerMeleeWeapon("jailors_scythe", meleeSupplier);
 
 	// DPS 7.2, crits once per 1.11 seconds
-	public static final RegistryObject<Item> CUTLASS = registerMeleeWeapon("cutlass", meleeSupplier);
-	public static final RegistryObject<Item> DANCERS_SWORD = registerMeleeWeapon("dancers_sword", meleeSupplier);
-	public static final RegistryObject<Item> NAMELESS_BLADE = registerMeleeWeapon("nameless_blade", meleeSupplier);
-	public static final RegistryObject<Item> SPARKLER = registerMeleeWeapon("sparkler", meleeSupplier);
+	public static final Deferred<Item> CUTLASS = registerMeleeWeapon("cutlass", meleeSupplier);
+	public static final Deferred<Item> DANCERS_SWORD = registerMeleeWeapon("dancers_sword", meleeSupplier);
+	public static final Deferred<Item> NAMELESS_BLADE = registerMeleeWeapon("nameless_blade", meleeSupplier);
+	public static final Deferred<Item> SPARKLER = registerMeleeWeapon("sparkler", meleeSupplier);
 
 	// DPS 9.6, crits once per 1.875 seconds
-	public static final RegistryObject<Item> HAWKBRAND = registerMeleeWeapon("hawkbrand", meleeSupplier);
-	public static final RegistryObject<Item> SINISTER_SWORD = registerMeleeWeapon("sinister_sword", meleeSupplier);
-	public static final RegistryObject<Item> VOID_TOUCHED_BLADE = registerMeleeWeapon("void_touched_blade",
+	public static final Deferred<Item> HAWKBRAND = registerMeleeWeapon("hawkbrand", meleeSupplier);
+	public static final Deferred<Item> SINISTER_SWORD = registerMeleeWeapon("sinister_sword", meleeSupplier);
+	public static final Deferred<Item> VOID_TOUCHED_BLADE = registerMeleeWeapon("void_touched_blade",
 			meleeSupplier);
-	public static final RegistryObject<Item> THE_BEGINNING = registerMeleeWeapon("the_beginning", meleeSupplier);
+	public static final Deferred<Item> THE_BEGINNING = registerMeleeWeapon("the_beginning", meleeSupplier);
 
 	// DPS 12, crits once per 5 seconds
-	public static final RegistryObject<Item> BATTLESTAFF = registerMeleeWeapon("battlestaff", staffSupplier);
-	public static final RegistryObject<Item> BATTLESTAFF_OF_TERROR = registerMeleeWeapon("battlestaff_of_terror",
+	public static final Deferred<Item> BATTLESTAFF = registerMeleeWeapon("battlestaff", staffSupplier);
+	public static final Deferred<Item> BATTLESTAFF_OF_TERROR = registerMeleeWeapon("battlestaff_of_terror",
 			staffSupplier);
-	public static final RegistryObject<Item> GROWING_STAFF = registerMeleeWeapon("growing_staff", staffSupplier);
+	public static final Deferred<Item> GROWING_STAFF = registerMeleeWeapon("growing_staff", staffSupplier);
 
 	// DPS 10, crits once per 3 seconds, disables shields
-	public static final RegistryObject<Item> FIREBRAND = registerMeleeWeapon("firebrand", axeSupplier);
-	public static final RegistryObject<Item> HIGHLAND_AXE = registerMeleeWeapon("highland_axe", axeSupplier);
+	public static final Deferred<Item> FIREBRAND = registerMeleeWeapon("firebrand", axeSupplier);
+	public static final Deferred<Item> HIGHLAND_AXE = registerMeleeWeapon("highland_axe", axeSupplier);
 
 	// DPS 9, crits once per 1.1 seconds, disables shields
-	public static final RegistryObject<Item> DOUBLE_AXE = registerMeleeWeapon("double_axe", axeSupplier);
-	public static final RegistryObject<Item> CURSED_AXE = registerMeleeWeapon("cursed_axe", axeSupplier);
-	public static final RegistryObject<Item> WHIRLWIND = registerMeleeWeapon("whirlwind", axeSupplier);
+	public static final Deferred<Item> DOUBLE_AXE = registerMeleeWeapon("double_axe", axeSupplier);
+	public static final Deferred<Item> CURSED_AXE = registerMeleeWeapon("cursed_axe", axeSupplier);
+	public static final Deferred<Item> WHIRLWIND = registerMeleeWeapon("whirlwind", axeSupplier);
 
 	// DPS 9.8, crits once per 2.1 seconds, disables shields
-	public static final RegistryObject<Item> MACE = registerMeleeWeapon("mace", meleeSupplier);
-	public static final RegistryObject<Item> FLAIL = registerMeleeWeapon("flail", meleeSupplier);
-	public static final RegistryObject<Item> SUNS_GRACE = registerMeleeWeapon("suns_grace", meleeSupplier);
+	public static final Deferred<Item> MACE = registerMeleeWeapon("mace", meleeSupplier);
+	public static final Deferred<Item> FLAIL = registerMeleeWeapon("flail", meleeSupplier);
+	public static final Deferred<Item> SUNS_GRACE = registerMeleeWeapon("suns_grace", meleeSupplier);
 
 	// DPS 8.8, crits once per 0.9 seconds, disables shields
-	public static final RegistryObject<Item> GREAT_HAMMER = registerMeleeWeapon("great_hammer", meleeSupplier);
-	public static final RegistryObject<Item> HAMMER_OF_GRAVITY = registerMeleeWeapon("hammer_of_gravity",
+	public static final Deferred<Item> GREAT_HAMMER = registerMeleeWeapon("great_hammer", meleeSupplier);
+	public static final Deferred<Item> HAMMER_OF_GRAVITY = registerMeleeWeapon("hammer_of_gravity",
 			meleeSupplier);
-	public static final RegistryObject<Item> STORMLANDER = registerMeleeWeapon("stormlander", meleeSupplier);
+	public static final Deferred<Item> STORMLANDER = registerMeleeWeapon("stormlander", meleeSupplier);
 
 	// DPS 11.2, crits once per 2.1 seconds
-	public static final RegistryObject<Item> KATANA = registerMeleeWeapon("katana", meleeSupplier);
-	public static final RegistryObject<Item> DARK_KATANA = registerMeleeWeapon("dark_katana", meleeSupplier);
-	public static final RegistryObject<Item> MASTERS_KATANA = registerMeleeWeapon("masters_katana", meleeSupplier);
+	public static final Deferred<Item> KATANA = registerMeleeWeapon("katana", meleeSupplier);
+	public static final Deferred<Item> DARK_KATANA = registerMeleeWeapon("dark_katana", meleeSupplier);
+	public static final Deferred<Item> MASTERS_KATANA = registerMeleeWeapon("masters_katana", meleeSupplier);
 
 	// DPS 7.2, crits once per 1.25 seconds
-	public static final RegistryObject<Item> SOUL_KNIFE = registerMeleeWeapon("soul_knife", meleeSupplier);
-	public static final RegistryObject<Item> ETERNAL_KNIFE = registerMeleeWeapon("eternal_knife", meleeSupplier);
-	public static final RegistryObject<Item> TRUTHSEEKER = registerMeleeWeapon("truthseeker", meleeSupplier);
+	public static final Deferred<Item> SOUL_KNIFE = registerMeleeWeapon("soul_knife", meleeSupplier);
+	public static final Deferred<Item> ETERNAL_KNIFE = registerMeleeWeapon("eternal_knife", meleeSupplier);
+	public static final Deferred<Item> TRUTHSEEKER = registerMeleeWeapon("truthseeker", meleeSupplier);
 
 	// DPS 9.6, crits once per 3.3 seconds
-	public static final RegistryObject<Item> CLAYMORE = registerMeleeWeapon("claymore", meleeSupplier);
-	public static final RegistryObject<Item> BROADSWORD = registerMeleeWeapon("broadsword", meleeSupplier);
-	public static final RegistryObject<Item> HEARTSTEALER = registerMeleeWeapon("heartstealer", meleeSupplier);
-	public static final RegistryObject<Item> GREAT_AXEBLADE = registerMeleeWeapon("great_axeblade", meleeSupplier);
-	public static final RegistryObject<Item> FROST_SLAYER = registerMeleeWeapon("frost_slayer", meleeSupplier);
+	public static final Deferred<Item> CLAYMORE = registerMeleeWeapon("claymore", meleeSupplier);
+	public static final Deferred<Item> BROADSWORD = registerMeleeWeapon("broadsword", meleeSupplier);
+	public static final Deferred<Item> HEARTSTEALER = registerMeleeWeapon("heartstealer", meleeSupplier);
+	public static final Deferred<Item> GREAT_AXEBLADE = registerMeleeWeapon("great_axeblade", meleeSupplier);
+	public static final Deferred<Item> FROST_SLAYER = registerMeleeWeapon("frost_slayer", meleeSupplier);
 
-	public static final RegistryObject<Item> OBSIDIAN_CLAYMORE = registerMeleeWeapon("obsidian_claymore",
+	public static final Deferred<Item> OBSIDIAN_CLAYMORE = registerMeleeWeapon("obsidian_claymore",
 			meleeSupplier);
 
 	// DPS 8.4, crits once per 2.14 seconds, +2 reach
-	public static final RegistryObject<Item> SPEAR = registerMeleeWeapon("spear", meleeSupplier);
-	public static final RegistryObject<Item> FORTUNE_SPEAR = registerMeleeWeapon("fortune_spear", meleeSupplier);
-	public static final RegistryObject<Item> WHISPERING_SPEAR = registerMeleeWeapon("whispering_spear",
+	public static final Deferred<Item> SPEAR = registerMeleeWeapon("spear", meleeSupplier);
+	public static final Deferred<Item> FORTUNE_SPEAR = registerMeleeWeapon("fortune_spear", meleeSupplier);
+	public static final Deferred<Item> WHISPERING_SPEAR = registerMeleeWeapon("whispering_spear",
 			meleeSupplier);
 
 	// DPS 9.6, crits once per 2.5 seconds, +2 reach
-	public static final RegistryObject<Item> GLAIVE = registerMeleeWeapon("glaive",
+	public static final Deferred<Item> GLAIVE = registerMeleeWeapon("glaive",
 			meleeSupplier);
-	public static final RegistryObject<Item> GRAVE_BANE = registerMeleeWeapon("grave_bane",
+	public static final Deferred<Item> GRAVE_BANE = registerMeleeWeapon("grave_bane",
 			meleeSupplier);
-	public static final RegistryObject<Item> VENOM_GLAIVE = registerMeleeWeapon("venom_glaive",
+	public static final Deferred<Item> VENOM_GLAIVE = registerMeleeWeapon("venom_glaive",
 			meleeSupplier);
 
 	// DPS 7.2, crits once per 1.25 seconds
-	public static final RegistryObject<Item> TEMPEST_KNIFE = registerMeleeWeapon("tempest_knife", meleeSupplier);
-	public static final RegistryObject<Item> RESOLUTE_TEMPEST_KNIFE = registerMeleeWeapon("resolute_tempest_knife",
+	public static final Deferred<Item> TEMPEST_KNIFE = registerMeleeWeapon("tempest_knife", meleeSupplier);
+	public static final Deferred<Item> RESOLUTE_TEMPEST_KNIFE = registerMeleeWeapon("resolute_tempest_knife",
 			meleeSupplier);
-	public static final RegistryObject<Item> CHILL_GALE_KNIFE = registerMeleeWeapon("chill_gale_knife",
+	public static final Deferred<Item> CHILL_GALE_KNIFE = registerMeleeWeapon("chill_gale_knife",
 			meleeSupplier);
 
 	// DPS 10.4, crits once per 2.5 seconds
-	public static final RegistryObject<Item> BONECLUB = registerMeleeWeapon("boneclub", meleeSupplier);
-	public static final RegistryObject<Item> BONE_CUDGEL = registerMeleeWeapon("bone_cudgel", meleeSupplier);
+	public static final Deferred<Item> BONECLUB = registerMeleeWeapon("boneclub", meleeSupplier);
+	public static final Deferred<Item> BONE_CUDGEL = registerMeleeWeapon("bone_cudgel", meleeSupplier);
 
 	// DPS 8, crits once per 1.25 seconds
-	public static final RegistryObject<Item> ANCHOR = registerMeleeWeapon("anchor", meleeSupplier);
-	public static final RegistryObject<Item> ENCRUSTED_ANCHOR = registerMeleeWeapon("encrusted_anchor",
+	public static final Deferred<Item> ANCHOR = registerMeleeWeapon("anchor", meleeSupplier);
+	public static final Deferred<Item> ENCRUSTED_ANCHOR = registerMeleeWeapon("encrusted_anchor",
 			meleeSupplier);
 
-	public static final RegistryObject<Item> BONEBOW = registerBow("bonebow");
-	public static final RegistryObject<Item> TWIN_BOW = registerBow("twin_bow");
-	public static final RegistryObject<Item> HAUNTED_BOW = registerBow("haunted_bow");
+	public static final Deferred<Item> BONEBOW = registerBow("bonebow");
+	public static final Deferred<Item> TWIN_BOW = registerBow("twin_bow");
+	public static final Deferred<Item> HAUNTED_BOW = registerBow("haunted_bow");
 
-	public static final RegistryObject<Item> SOUL_BOW = registerBow("soul_bow");
-	public static final RegistryObject<Item> BOW_OF_LOST_SOULS = registerBow("bow_of_lost_souls");
-	public static final RegistryObject<Item> NOCTURNAL_BOW = registerBow("nocturnal_bow");
-	public static final RegistryObject<Item> SHIVERING_BOW = registerBow("shivering_bow");
+	public static final Deferred<Item> SOUL_BOW = registerBow("soul_bow");
+	public static final Deferred<Item> BOW_OF_LOST_SOULS = registerBow("bow_of_lost_souls");
+	public static final Deferred<Item> NOCTURNAL_BOW = registerBow("nocturnal_bow");
+	public static final Deferred<Item> SHIVERING_BOW = registerBow("shivering_bow");
 
-	public static final RegistryObject<Item> POWER_BOW = registerBow("power_bow");
-	public static final RegistryObject<Item> ELITE_POWER_BOW = registerBow("elite_power_bow");
-	public static final RegistryObject<Item> SABREWING = registerBow("sabrewing");
+	public static final Deferred<Item> POWER_BOW = registerBow("power_bow");
+	public static final Deferred<Item> ELITE_POWER_BOW = registerBow("elite_power_bow");
+	public static final Deferred<Item> SABREWING = registerBow("sabrewing");
 
-	public static final RegistryObject<Item> LONGBOW = registerBow("longbow");
-	public static final RegistryObject<Item> GUARDIAN_BOW = registerBow("guardian_bow");
-	public static final RegistryObject<Item> RED_SNAKE = registerBow("red_snake");
+	public static final Deferred<Item> LONGBOW = registerBow("longbow");
+	public static final Deferred<Item> GUARDIAN_BOW = registerBow("guardian_bow");
+	public static final Deferred<Item> RED_SNAKE = registerBow("red_snake");
 
-	public static final RegistryObject<Item> HUNTING_BOW = registerBow("hunting_bow");
-	public static final RegistryObject<Item> HUNTERS_PROMISE = registerBow("hunters_promise");
-	public static final RegistryObject<Item> MASTERS_BOW = registerBow("masters_bow");
-	public static final RegistryObject<Item> ANCIENT_BOW = registerBow("ancient_bow");
+	public static final Deferred<Item> HUNTING_BOW = registerBow("hunting_bow");
+	public static final Deferred<Item> HUNTERS_PROMISE = registerBow("hunters_promise");
+	public static final Deferred<Item> MASTERS_BOW = registerBow("masters_bow");
+	public static final Deferred<Item> ANCIENT_BOW = registerBow("ancient_bow");
 
-	public static final RegistryObject<Item> SHORTBOW = registerBow("shortbow");
-	public static final RegistryObject<Item> MECHANICAL_SHORTBOW = registerBow("mechanical_shortbow");
-	public static final RegistryObject<Item> PURPLE_STORM = registerBow("purple_storm");
-	public static final RegistryObject<Item> LOVE_SPELL_BOW = registerBow("love_spell_bow");
+	public static final Deferred<Item> SHORTBOW = registerBow("shortbow");
+	public static final Deferred<Item> MECHANICAL_SHORTBOW = registerBow("mechanical_shortbow");
+	public static final Deferred<Item> PURPLE_STORM = registerBow("purple_storm");
+	public static final Deferred<Item> LOVE_SPELL_BOW = registerBow("love_spell_bow");
 
-	public static final RegistryObject<Item> TRICKBOW = registerBow("trickbow");
-	public static final RegistryObject<Item> THE_GREEN_MENACE = registerBow("the_green_menace");
-	public static final RegistryObject<Item> THE_PINK_SCOUNDREL = registerBow("the_pink_scoundrel");
-	public static final RegistryObject<Item> SUGAR_RUSH = registerBow("sugar_rush");
+	public static final Deferred<Item> TRICKBOW = registerBow("trickbow");
+	public static final Deferred<Item> THE_GREEN_MENACE = registerBow("the_green_menace");
+	public static final Deferred<Item> THE_PINK_SCOUNDREL = registerBow("the_pink_scoundrel");
+	public static final Deferred<Item> SUGAR_RUSH = registerBow("sugar_rush");
 
-	public static final RegistryObject<Item> SNOW_BOW = registerBow("snow_bow");
-	public static final RegistryObject<Item> WINTERS_TOUCH = registerBow("winters_touch");
+	public static final Deferred<Item> SNOW_BOW = registerBow("snow_bow");
+	public static final Deferred<Item> WINTERS_TOUCH = registerBow("winters_touch");
 
-	public static final RegistryObject<Item> WIND_BOW = registerBow("wind_bow");
-	public static final RegistryObject<Item> BURST_GALE_BOW = registerBow("burst_gale_bow");
-	public static final RegistryObject<Item> ECHO_OF_THE_VALLEY = registerBow("echo_of_the_valley");
+	public static final Deferred<Item> WIND_BOW = registerBow("wind_bow");
+	public static final Deferred<Item> BURST_GALE_BOW = registerBow("burst_gale_bow");
+	public static final Deferred<Item> ECHO_OF_THE_VALLEY = registerBow("echo_of_the_valley");
 
-	public static final RegistryObject<Item> VOID_BOW = registerBow("void_bow");
-	public static final RegistryObject<Item> CALL_OF_THE_VOID = registerBow("call_of_the_void");
+	public static final Deferred<Item> VOID_BOW = registerBow("void_bow");
+	public static final Deferred<Item> CALL_OF_THE_VOID = registerBow("call_of_the_void");
 
-	public static final RegistryObject<Item> RAPID_CROSSBOW = registerCrossbow("rapid_crossbow");
-	public static final RegistryObject<Item> BUTTERFLY_CROSSBOW = registerCrossbow("butterfly_crossbow");
-	public static final RegistryObject<Item> AUTO_CROSSBOW = registerCrossbow("auto_crossbow");
+	public static final Deferred<Item> RAPID_CROSSBOW = registerCrossbow("rapid_crossbow");
+	public static final Deferred<Item> BUTTERFLY_CROSSBOW = registerCrossbow("butterfly_crossbow");
+	public static final Deferred<Item> AUTO_CROSSBOW = registerCrossbow("auto_crossbow");
 
-	public static final RegistryObject<Item> AZURE_SEEKER = registerCrossbow("azure_seeker");
-	public static final RegistryObject<Item> THE_SLICER = registerCrossbow("the_slicer");
+	public static final Deferred<Item> AZURE_SEEKER = registerCrossbow("azure_seeker");
+	public static final Deferred<Item> THE_SLICER = registerCrossbow("the_slicer");
 
-	public static final RegistryObject<Item> HEAVY_CROSSBOW = registerCrossbow("heavy_crossbow");
-	public static final RegistryObject<Item> DOOM_CROSSBOW = registerCrossbow("doom_crossbow");
-	public static final RegistryObject<Item> SLAYER_CROSSBOW = registerCrossbow("slayer_crossbow");
+	public static final Deferred<Item> HEAVY_CROSSBOW = registerCrossbow("heavy_crossbow");
+	public static final Deferred<Item> DOOM_CROSSBOW = registerCrossbow("doom_crossbow");
+	public static final Deferred<Item> SLAYER_CROSSBOW = registerCrossbow("slayer_crossbow");
 
-	public static final RegistryObject<Item> SOUL_CROSSBOW = registerCrossbow("soul_crossbow");
-	public static final RegistryObject<Item> FERAL_SOUL_CROSSBOW = registerCrossbow("feral_soul_crossbow");
-	public static final RegistryObject<Item> VOIDCALLER = registerCrossbow("voidcaller");
+	public static final Deferred<Item> SOUL_CROSSBOW = registerCrossbow("soul_crossbow");
+	public static final Deferred<Item> FERAL_SOUL_CROSSBOW = registerCrossbow("feral_soul_crossbow");
+	public static final Deferred<Item> VOIDCALLER = registerCrossbow("voidcaller");
 
-	public static final RegistryObject<Item> SCATTER_CROSSBOW = registerCrossbow("scatter_crossbow");
-	public static final RegistryObject<Item> HARP_CROSSBOW = registerCrossbow("harp_crossbow");
-	public static final RegistryObject<Item> LIGHTNING_HARP_CROSSBOW = registerCrossbow("lightning_harp_crossbow");
+	public static final Deferred<Item> SCATTER_CROSSBOW = registerCrossbow("scatter_crossbow");
+	public static final Deferred<Item> HARP_CROSSBOW = registerCrossbow("harp_crossbow");
+	public static final Deferred<Item> LIGHTNING_HARP_CROSSBOW = registerCrossbow("lightning_harp_crossbow");
 
-	public static final RegistryObject<Item> EXPLODING_CROSSBOW = registerCrossbow("exploding_crossbow");
-	public static final RegistryObject<Item> FIREBOLT_THROWER = registerCrossbow("firebolt_thrower");
-	public static final RegistryObject<Item> IMPLODING_CROSSBOW = registerCrossbow("imploding_crossbow");
+	public static final Deferred<Item> EXPLODING_CROSSBOW = registerCrossbow("exploding_crossbow");
+	public static final Deferred<Item> FIREBOLT_THROWER = registerCrossbow("firebolt_thrower");
+	public static final Deferred<Item> IMPLODING_CROSSBOW = registerCrossbow("imploding_crossbow");
 
-	public static final RegistryObject<Item> BURST_CROSSBOW = registerCrossbow("burst_crossbow");
-	public static final RegistryObject<Item> CORRUPTED_CROSSBOW = registerCrossbow("corrupted_crossbow");
-	public static final RegistryObject<Item> SOUL_HUNTER_CROSSBOW = registerCrossbow("soul_hunter_crossbow");
+	public static final Deferred<Item> BURST_CROSSBOW = registerCrossbow("burst_crossbow");
+	public static final Deferred<Item> CORRUPTED_CROSSBOW = registerCrossbow("corrupted_crossbow");
+	public static final Deferred<Item> SOUL_HUNTER_CROSSBOW = registerCrossbow("soul_hunter_crossbow");
 
-	public static final RegistryObject<Item> DUAL_CROSSBOW = registerRangedWeapon("dual_crossbow",
+	public static final Deferred<Item> DUAL_CROSSBOW = registerRangedWeapon("dual_crossbow",
 			() -> new DualCrossbowGear(PROPERTIES));
-	public static final RegistryObject<Item> BABY_CROSSBOW = registerRangedWeapon("baby_crossbow",
+	public static final Deferred<Item> BABY_CROSSBOW = registerRangedWeapon("baby_crossbow",
 			() -> new DualCrossbowGear(PROPERTIES));
-	public static final RegistryObject<Item> SPELLBOUND_CROSSBOW = registerRangedWeapon("spellbound_crossbow",
+	public static final Deferred<Item> SPELLBOUND_CROSSBOW = registerRangedWeapon("spellbound_crossbow",
 			() -> new DualCrossbowGear(PROPERTIES));
 
-	public static final RegistryObject<Item> HARPOON_CROSSBOW = registerCrossbow("harpoon_crossbow");
-	public static final RegistryObject<Item> NAUTICAL_CROSSBOW = registerCrossbow("nautical_crossbow");
+	public static final Deferred<Item> HARPOON_CROSSBOW = registerCrossbow("harpoon_crossbow");
+	public static final Deferred<Item> NAUTICAL_CROSSBOW = registerCrossbow("nautical_crossbow");
 
-	public static final RegistryObject<Item> BOOTS_OF_SWIFTNESS = registerArtifact("boots_of_swiftness",
+	public static final Deferred<Item> BOOTS_OF_SWIFTNESS = registerArtifact("boots_of_swiftness",
 			() -> new BootsOfSwiftnessItem(PROPERTIES));
-	public static final RegistryObject<Item> DEATH_CAP_MUSHROOM = registerArtifact("death_cap_mushroom",
+	public static final Deferred<Item> DEATH_CAP_MUSHROOM = registerArtifact("death_cap_mushroom",
 			() -> new DeathCapMushroomItem(PROPERTIES));
-	public static final RegistryObject<Item> GOLEM_KIT = registerArtifact("golem_kit",
+	public static final Deferred<Item> GOLEM_KIT = registerArtifact("golem_kit",
 			() -> new GolemKitItem(PROPERTIES));
-	public static final RegistryObject<Item> TASTY_BONE = registerArtifact("tasty_bone",
+	public static final Deferred<Item> TASTY_BONE = registerArtifact("tasty_bone",
 			() -> new TastyBoneItem(PROPERTIES));
-	public static final RegistryObject<Item> WONDERFUL_WHEAT = registerArtifact("wonderful_wheat",
+	public static final Deferred<Item> WONDERFUL_WHEAT = registerArtifact("wonderful_wheat",
 			() -> new WonderfulWheatItem(PROPERTIES));
-	public static final RegistryObject<Item> GONG_OF_WEAKENING = registerArtifact("gong_of_weakening",
+	public static final Deferred<Item> GONG_OF_WEAKENING = registerArtifact("gong_of_weakening",
 			() -> new GongOfWeakeningItem(PROPERTIES));
-	public static final RegistryObject<Item> LIGHTNING_ROD = registerArtifact("lightning_rod",
+	public static final Deferred<Item> LIGHTNING_ROD = registerArtifact("lightning_rod",
 			() -> new LightningRodItem(PROPERTIES));
-	public static final RegistryObject<Item> IRON_HIDE_AMULET = registerArtifact("iron_hide_amulet",
+	public static final Deferred<Item> IRON_HIDE_AMULET = registerArtifact("iron_hide_amulet",
 			() -> new IronHideAmuletItem(PROPERTIES));
-	public static final RegistryObject<Item> LOVE_MEDALLION = registerArtifact("love_medallion",
+	public static final Deferred<Item> LOVE_MEDALLION = registerArtifact("love_medallion",
 			() -> new LoveMedallionItem(PROPERTIES));
-	public static final RegistryObject<Item> GHOST_CLOAK = registerArtifact("ghost_cloak",
+	public static final Deferred<Item> GHOST_CLOAK = registerArtifact("ghost_cloak",
 			() -> new GhostCloakItem(PROPERTIES));
-	public static final RegistryObject<Item> HARVESTER = registerArtifact("harvester",
+	public static final Deferred<Item> HARVESTER = registerArtifact("harvester",
 			() -> new HarvesterItem(PROPERTIES));
-	public static final RegistryObject<Item> SHOCK_POWDER = registerArtifact("shock_powder",
+	public static final Deferred<Item> SHOCK_POWDER = registerArtifact("shock_powder",
 			() -> new ShockPowderItem(PROPERTIES));
-	public static final RegistryObject<Item> CORRUPTED_SEEDS = registerArtifact("corrupted_seeds",
+	public static final Deferred<Item> CORRUPTED_SEEDS = registerArtifact("corrupted_seeds",
 			() -> new CorruptedSeedsItem(PROPERTIES));
-	public static final RegistryObject<Item> WIND_HORN = registerArtifact("wind_horn",
+	public static final Deferred<Item> WIND_HORN = registerArtifact("wind_horn",
 			() -> new WindHornItem(PROPERTIES));
-	public static final RegistryObject<Item> SOUL_HEALER = registerArtifact("soul_healer",
+	public static final Deferred<Item> SOUL_HEALER = registerArtifact("soul_healer",
 			() -> new SoulHealerItem(PROPERTIES));
-	public static final RegistryObject<Item> LIGHT_FEATHER = registerArtifact("light_feather",
+	public static final Deferred<Item> LIGHT_FEATHER = registerArtifact("light_feather",
 			() -> new LightFeatherItem(PROPERTIES));
 	// capability.
-	public static final RegistryObject<Item> FLAMING_QUIVER = registerArtifact("flaming_quiver",
+	public static final Deferred<Item> FLAMING_QUIVER = registerArtifact("flaming_quiver",
 			() -> new FlamingQuiverItem(PROPERTIES));
-	public static final RegistryObject<Item> TORMENT_QUIVER = registerArtifact("torment_quiver",
+	public static final Deferred<Item> TORMENT_QUIVER = registerArtifact("torment_quiver",
 			() -> new TormentQuiverItem(PROPERTIES));
-	public static final RegistryObject<Item> TOTEM_OF_REGENERATION = registerArtifact("totem_of_regeneration",
+	public static final Deferred<Item> TOTEM_OF_REGENERATION = registerArtifact("totem_of_regeneration",
 			() -> new TotemOfRegenerationItem(PROPERTIES));
-	public static final RegistryObject<Item> TOTEM_OF_SHIELDING = registerArtifact("totem_of_shielding",
+	public static final Deferred<Item> TOTEM_OF_SHIELDING = registerArtifact("totem_of_shielding",
 			() -> new TotemOfShieldingItem(PROPERTIES));
-	public static final RegistryObject<Item> TOTEM_OF_SOUL_PROTECTION = registerArtifact("totem_of_soul_protection",
+	public static final Deferred<Item> TOTEM_OF_SOUL_PROTECTION = registerArtifact("totem_of_soul_protection",
 			() -> new TotemOfSoulProtectionItem(PROPERTIES));
-	public static final RegistryObject<Item> CORRUPTED_BEACON = registerArtifact("corrupted_beacon",
+	public static final Deferred<Item> CORRUPTED_BEACON = registerArtifact("corrupted_beacon",
 			() -> new CorruptedBeaconItem(PROPERTIES));
-	public static final RegistryObject<Item> BUZZY_NEST = registerArtifact("buzzy_nest",
+	public static final Deferred<Item> BUZZY_NEST = registerArtifact("buzzy_nest",
 			() -> new BuzzyNestItem(PROPERTIES));
-	// public static final RegistryObject<Item> ENCHANTED_GRASS =
+	// public static final Deferred<Item> ENCHANTED_GRASS =
 	// registerArtifact("enchanted_grass",
 	// () -> new EnchantedGrassItem(PROPERTIES));
-	public static final RegistryObject<Item> CORRUPTED_PUMPKIN = registerArtifact("corrupted_pumpkin",
+	public static final Deferred<Item> CORRUPTED_PUMPKIN = registerArtifact("corrupted_pumpkin",
 			() -> new CorruptedPumpkinItem(PROPERTIES));
-	public static final RegistryObject<Item> THUNDERING_QUIVER = registerArtifact("thundering_quiver",
+	public static final Deferred<Item> THUNDERING_QUIVER = registerArtifact("thundering_quiver",
 			() -> new ThunderingQuiverItem(PROPERTIES));
-	public static final RegistryObject<Item> HARPOON_QUIVER = registerArtifact("harpoon_quiver",
+	public static final Deferred<Item> HARPOON_QUIVER = registerArtifact("harpoon_quiver",
 			() -> new HarpoonQuiverItem(PROPERTIES));
-	public static final RegistryObject<Item> SATCHEL_OF_ELIXIRS = registerArtifact("satchel_of_elixirs",
+	public static final Deferred<Item> SATCHEL_OF_ELIXIRS = registerArtifact("satchel_of_elixirs",
 			() -> new SatchelOfElixirsItem(PROPERTIES));
-	public static final RegistryObject<Item> SATCHEL_OF_SNACKS = registerArtifact("satchel_of_snacks",
+	public static final Deferred<Item> SATCHEL_OF_SNACKS = registerArtifact("satchel_of_snacks",
 			() -> new SatchelOfSnacksItem(PROPERTIES));
-	public static final RegistryObject<Item> SATCHEL_OF_ELEMENTS = registerArtifact("satchel_of_elements",
+	public static final Deferred<Item> SATCHEL_OF_ELEMENTS = registerArtifact("satchel_of_elements",
 			() -> new SatchelOfElementsItem(PROPERTIES));
-	public static final RegistryObject<Item> POWERSHAKER = registerArtifact("powershaker",
+	public static final Deferred<Item> POWERSHAKER = registerArtifact("powershaker",
 			() -> new PowershakerItem(PROPERTIES));
-	public static final RegistryObject<Item> UPDRAFT_TOME = registerArtifact("updraft_tome",
+	public static final Deferred<Item> UPDRAFT_TOME = registerArtifact("updraft_tome",
 			() -> new UpdraftTomeItem(PROPERTIES));
-	public static final RegistryObject<Item> EYE_OF_THE_GUARDIAN = registerArtifact("eye_of_the_guardian",
+	public static final Deferred<Item> EYE_OF_THE_GUARDIAN = registerArtifact("eye_of_the_guardian",
 			() -> new EyeOfTheGuardianItem(PROPERTIES));
-	public static final RegistryObject<Item> FIREWORKS_DISPLAY = registerArtifact("fireworks_display",
+	public static final Deferred<Item> FIREWORKS_DISPLAY = registerArtifact("fireworks_display",
 			() -> new FireworksDisplayItem(PROPERTIES));
-	public static final RegistryObject<Item> SOUL_LANTERN = registerArtifact("soul_lantern",
+	public static final Deferred<Item> SOUL_LANTERN = registerArtifact("soul_lantern",
 			() -> new SoulLanternItem(PROPERTIES));
 
 	public static final ArmorSetInit HUNTERS_ARMOR = registerArmorSet("hunters");
@@ -397,20 +398,21 @@ public class ItemInit {
 	public static final ArmorSetInit BEENEST = registerArmorSet("beenest");
 	public static final ArmorSetInit BEEHIVE = registerArmorSet("beehive");
 
-	public static final RegistryObject<Item> CRACKED_NETHERITE_PIGLIN_HELMET = ITEMS
-			.register("cracked_netherite_piglin_helmet",
-					() -> new PiglinHelmetItem(CustomArmorMaterial.PURE_NETHERITE,
-							Type.HELMET, new Item.Properties()));
-	public static final RegistryObject<Item> CRACKED_GOLD_PIGLIN_HELMET = ITEMS.register(
+	public static final Deferred<Item> CRACKED_NETHERITE_PIGLIN_HELMET = registerItems(
+			"cracked_netherite_piglin_helmet",
+			() -> new PiglinHelmetItem(CustomArmorMaterial.PURE_NETHERITE,
+					Type.HELMET, new Item.Properties()));
+	public static final Deferred<Item> CRACKED_GOLD_PIGLIN_HELMET = registerItems(
 			"cracked_gold_piglin_helmet",
 			() -> new PiglinHelmetItem(ArmorMaterials.GOLD, Type.HELMET, new Item.Properties()));
-	public static final RegistryObject<Item> ARROW_BUNDLE = ITEMS.register("arrow_bundle",
+	public static final Deferred<Item> ARROW_BUNDLE = registerItems(
+			"arrow_bundle",
 			() -> new ArrowBundleItem(new Item.Properties()));
 
-	private static RegistryObject<Item> registerArmor(String armorId, Supplier<Item> itemSupplier) {
+	private static Deferred<Item> registerArmor(String armorId, Function0<Item> itemSupplier) {
 		if (armorId == null)
 			return null;
-		RegistryObject<Item> register = ITEMS.register(armorId, itemSupplier);
+		Deferred<Item> register = registerItems(armorId, itemSupplier);
 		ARMORS.put(modLoc(armorId), register);
 		return register;
 	}
@@ -503,37 +505,43 @@ public class ItemInit {
 		return registerArmorSet(armorSetId, false);
 	}
 
-	private static RegistryObject<Item> registerCrossbow(String id) {
+	private static Deferred<Item> registerCrossbow(String id) {
 		return registerRangedWeapon(id, () -> new CrossbowGear(PROPERTIES));
 	}
 
-	private static RegistryObject<Item> registerBow(String id) {
+	private static Deferred<Item> registerBow(String id) {
 		return registerRangedWeapon(id, () -> new BowGear(PROPERTIES));
 	}
 
-	private static RegistryObject<Item> registerMeleeWeapon(String meleeWeaponId, Supplier<Item> itemSupplier) {
-		RegistryObject<Item> register = ITEMS.register(meleeWeaponId, itemSupplier);
+	private static Deferred<Item> registerMeleeWeapon(String meleeWeaponId, Function0<Item> itemSupplier) {
+		Deferred<Item> register = registerItems(meleeWeaponId, itemSupplier);
 		MELEE_WEAPONS.put(modLoc(meleeWeaponId), register);
 		return register;
 	}
 
-	private static RegistryObject<Item> registerRangedWeapon(String rangedWeaponId, Supplier<Item> itemSupplier) {
-		RegistryObject<Item> register = ITEMS.register(rangedWeaponId, itemSupplier);
+	private static Deferred<Item> registerRangedWeapon(String rangedWeaponId, Function0<Item> itemSupplier) {
+		Deferred<Item> register = registerItems(rangedWeaponId, itemSupplier);
 		RANGED_WEAPONS.put(modLoc(rangedWeaponId), register);
 		return register;
 	}
 
-	private static RegistryObject<Item> registerArtifact(String meleeWeaponId, Supplier<Item> itemSupplier) {
-		RegistryObject<Item> register = ITEMS.register(meleeWeaponId, itemSupplier);
+	private static Deferred<Item> registerArtifact(String meleeWeaponId, Function0<Item> itemSupplier) {
+		Deferred<Item> register = registerItems(meleeWeaponId, itemSupplier);
 		ARTIFACTS.put(modLoc(meleeWeaponId), register);
 		return register;
 	}
 
-	public static void register(IEventBus eventBus) {
-		ITEMS.register(eventBus);
+	public static Collection<Deferred<Item>> getEntries() {
+		return ITEMS;
 	}
 
-	public static Collection<RegistryObject<Item>> getEntries() {
-		return ITEMS.getEntries();
+	private static Deferred<Item> registerItems(String name, Function0<? extends Item> fn) {
+		Deferred<Item> item = DungeonsGear.REGISTRAR.register(Registries.ITEM, GeneralHelper.modLoc(name), fn);
+		ITEMS.add(item);
+		return item;
+	}
+
+	public static void init() {
+
 	}
 }

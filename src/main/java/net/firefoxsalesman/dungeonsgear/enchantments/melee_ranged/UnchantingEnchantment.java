@@ -30,7 +30,7 @@ public class UnchantingEnchantment extends DamageBoostEnchantment {
 	@SubscribeEvent(priority = EventPriority.LOWEST)
 	public static void onDamage(LivingDamageEvent event) {
 		LivingEntity defender = event.getEntity();
-		ModHelper.ENCHANTWITHMOB.runWithMod(() -> {
+		ModHelper.ENCHANTWITHMOB.runIfLoaded(() -> () -> {
 			if (event.getSource().getEntity() instanceof LivingEntity attacker) {
 				MobEnchantCapability enchantCap = defender instanceof IEnchantCap enchantedEntity
 						? enchantedEntity.getEnchantCap()
@@ -61,21 +61,21 @@ public class UnchantingEnchantment extends DamageBoostEnchantment {
 
 	@Override
 	public boolean isAllowedOnBooks() {
-		return super.isAllowedOnBooks() && ModHelper.ENCHANTWITHMOB.hasMod();
+		return super.isAllowedOnBooks() && ModHelper.ENCHANTWITHMOB.isLoaded();
 	}
 
 	@Override
 	public boolean isDiscoverable() {
-		return super.isDiscoverable() && ModHelper.ENCHANTWITHMOB.hasMod();
+		return super.isDiscoverable() && ModHelper.ENCHANTWITHMOB.isLoaded();
 	}
 
 	@Override
 	public boolean canEnchant(ItemStack stack) {
-		return super.canEnchant(stack) && ModHelper.ENCHANTWITHMOB.hasMod();
+		return super.canEnchant(stack) && ModHelper.ENCHANTWITHMOB.isLoaded();
 	}
 
 	@Override
 	public boolean canApplyAtEnchantingTable(ItemStack stack) {
-		return super.canApplyAtEnchantingTable(stack) && ModHelper.ENCHANTWITHMOB.hasMod();
+		return super.canApplyAtEnchantingTable(stack) && ModHelper.ENCHANTWITHMOB.isLoaded();
 	}
 }

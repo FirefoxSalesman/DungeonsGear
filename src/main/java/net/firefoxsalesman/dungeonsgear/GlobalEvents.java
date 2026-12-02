@@ -115,7 +115,7 @@ public class GlobalEvents {
 	@SubscribeEvent(priority = EventPriority.HIGHEST)
 	public static void comboForceCrit(CriticalHitEvent event) {
 		ItemStack is = event.getEntity().getMainHandItem();
-		if (!GeneralHelper.BETTERCOMBAT.hasMod()
+		if (!GeneralHelper.BETTERCOMBAT.isLoaded()
 				&& is.is(ItemInit.OBSIDIAN_CLAYMORE.get())) {
 			event.setDamageModifier(event.getDamageModifier() + .5F);
 		}
@@ -160,7 +160,7 @@ public class GlobalEvents {
 			}
 		}
 
-		if (!GeneralHelper.COMBATROLL.hasMod() && living instanceof Player player) {
+		if (!GeneralHelper.COMBATROLL.isLoaded() && living instanceof Player player) {
 			Combo comboCap = ComboHelper.getComboCapability(player);
 			int jumpCounter = comboCap.getJumpCounter();
 			if (comboCap.getJumpCooldownTimer() <= 0 && jumpCounter > 0) {
@@ -236,7 +236,7 @@ public class GlobalEvents {
 
 	@SubscribeEvent
 	public static void handleJumpAbilities(LivingEvent.LivingJumpEvent event) {
-		if (GeneralHelper.COMBATROLL.hasMod() || GeneralHelper.PARCOOL.hasMod())
+		if (GeneralHelper.COMBATROLL.isLoaded() || GeneralHelper.PARCOOL.isLoaded())
 			return;
 		LivingEntity jumper = event.getEntity();
 		if (jumper instanceof Player) {
@@ -265,9 +265,10 @@ public class GlobalEvents {
 
 	public static void registerCombatRoll() {
 		GeneralHelper.COMBATROLL
-				.runWithMod(() -> ServerSideRollEvents.PLAYER_START_ROLLING.register((player, vec) -> {
-					doRollEffects(player);
-				}));
+				.runIfLoaded(() -> () -> ServerSideRollEvents.PLAYER_START_ROLLING
+						.register((player, vec) -> {
+							doRollEffects(player);
+						}));
 	}
 
 }

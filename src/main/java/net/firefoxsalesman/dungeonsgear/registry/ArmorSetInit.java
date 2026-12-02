@@ -1,17 +1,17 @@
 package net.firefoxsalesman.dungeonsgear.registry;
 
+import dev.obscuria.fragmentum.api.registry.Deferred;
 import net.minecraft.world.item.Item;
-import net.minecraftforge.registries.RegistryObject;
 
 public class ArmorSetInit {
 	private final String armorSetId;
-	private final RegistryObject<Item> head;
-	private final RegistryObject<Item> chest;
-	private final RegistryObject<Item> legs;
-	private final RegistryObject<Item> feet;
+	private final Deferred<Item> head;
+	private final Deferred<Item> chest;
+	private final Deferred<Item> legs;
+	private final Deferred<Item> feet;
 
-	public ArmorSetInit(String armorSetId, RegistryObject<Item> head, RegistryObject<Item> chest,
-			RegistryObject<Item> legs, RegistryObject<Item> feet) {
+	public ArmorSetInit(String armorSetId, Deferred<Item> head, Deferred<Item> chest,
+			Deferred<Item> legs, Deferred<Item> feet) {
 		this.armorSetId = armorSetId;
 		this.head = head;
 		this.chest = chest;
@@ -23,19 +23,19 @@ public class ArmorSetInit {
 		return armorSetId;
 	}
 
-	public RegistryObject<Item> getHead() {
+	public Deferred<Item> getHead() {
 		return head;
 	}
 
-	public RegistryObject<Item> getChest() {
+	public Deferred<Item> getChest() {
 		return chest;
 	}
 
-	public RegistryObject<Item> getLegs() {
+	public Deferred<Item> getLegs() {
 		return legs;
 	}
 
-	public RegistryObject<Item> getFeet() {
+	public Deferred<Item> getFeet() {
 		return feet;
 	}
 }

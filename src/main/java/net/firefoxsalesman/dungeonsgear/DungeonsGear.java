@@ -4,6 +4,9 @@ import org.slf4j.Logger;
 
 import com.mojang.logging.LogUtils;
 
+import dev.obscuria.fragmentum.api.registry.Deferred;
+import dev.obscuria.fragmentum.api.registry.FragmentumRegistry;
+import dev.obscuria.fragmentum.api.registry.Registrar;
 import net.firefoxsalesman.dungeonsgear.capabilities.GearCapabilities;
 import net.firefoxsalesman.dungeonsgear.combat.ParcoolEvents;
 import net.firefoxsalesman.dungeonsgear.config.DungeonsGearConfig;
@@ -35,7 +38,6 @@ import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
-import net.minecraftforge.registries.RegistryObject;
 import net.firefoxsalesman.dungeonslibs.network.CommonProxy;
 
 // The value here should match an entry in the META-INF/mods.toml file
@@ -47,6 +49,7 @@ public class DungeonsGear {
 	public static final Logger LOGGER = LogUtils.getLogger();
 
 	public static CommonProxy PROXY;
+	public static Registrar REGISTRAR = FragmentumRegistry.INSTANCE.registrar(MOD_ID);
 
 	public DungeonsGear() {
 		FMLJavaModLoadingContext.get().getModEventBus().addListener(this::setup);
@@ -66,12 +69,12 @@ public class DungeonsGear {
 		SoundEventInit.register(modEventBus);
 		EntityTypeInit.register(modEventBus);
 		FMLJavaModLoadingContext.get().getModEventBus().addListener(this::initEntityTypeAttributes);
-		ItemInit.register(modEventBus);
+		ItemInit.init();
 		MobEffectInit.register(modEventBus);
 		EnchantmentInit.register(modEventBus);
 		ModLootFunctionTypes.register(modEventBus);
 
-		GeneralHelper.PARCOOL.runWithMod(() -> new ParcoolEvents().register());
+		GeneralHelper.PARCOOL.runIfLoaded(() -> () -> new ParcoolEvents().register());
 	}
 
 	private void commonSetup(final FMLCommonSetupEvent event) {
@@ -79,7 +82,7 @@ public class DungeonsGear {
 
 	private void addCreative(BuildCreativeModeTabContentsEvent event) {
 		if (event.getTabKey() == CreativeModeTabs.COMBAT)
-			ItemInit.getEntries().forEach((RegistryObject<Item> item) -> event.accept(item));
+			ItemInit.getEntries().forEach((Deferred<Item> item) -> event.accept(item));
 	}
 
 	private void setup(final FMLCommonSetupEvent event) {

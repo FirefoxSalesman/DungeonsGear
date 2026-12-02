@@ -35,26 +35,28 @@ public class MultiRollEnchantment extends JumpingEnchantment {
 
 	@Override
 	public boolean isDiscoverable() {
-		return super.isDiscoverable() && !GeneralHelper.COMBATROLL.hasMod();
+		return super.isDiscoverable() && !GeneralHelper.COMBATROLL.isLoaded();
 	}
 
 	@Override
 	public boolean isAllowedOnBooks() {
-		return super.isAllowedOnBooks() && !GeneralHelper.COMBATROLL.hasMod();
+		return super.isAllowedOnBooks() && !GeneralHelper.COMBATROLL.isLoaded();
 	}
 
 	@Override
 	public boolean canEnchant(ItemStack stack) {
 		return super.canEnchant(stack)
-				&& (!GeneralHelper.COMBATROLL.hasMod() || BuiltInRegistries.ITEM.getKey(stack.getItem())
-						.equals(GeneralHelper.modLoc("goat_leggings")));
+				&& (!GeneralHelper.COMBATROLL.isLoaded()
+						|| BuiltInRegistries.ITEM.getKey(stack.getItem())
+								.equals(GeneralHelper.modLoc("goat_leggings")));
 	}
 
 	@Override
 	public boolean canApplyAtEnchantingTable(ItemStack stack) {
 		return super.canApplyAtEnchantingTable(stack)
-				&& (!GeneralHelper.COMBATROLL.hasMod() || BuiltInRegistries.ITEM.getKey(stack.getItem())
-						.equals(GeneralHelper.modLoc("goat_leggings")));
+				&& (!GeneralHelper.COMBATROLL.isLoaded()
+						|| BuiltInRegistries.ITEM.getKey(stack.getItem())
+								.equals(GeneralHelper.modLoc("goat_leggings")));
 	}
 
 	public int getMaxLevel() {

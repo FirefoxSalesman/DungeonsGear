@@ -70,7 +70,7 @@ public class BagOfSoulsEnchantment extends DungeonsEnchantment {
 		if (itemStack.getEnchantmentLevel(BAG_OF_SOULS.get()) > 0) {
 			AttributeInstance attributeInstance = livingEntity.getAttribute(SOUL_GATHERING.get());
 			if (attributeInstance != null && attributeInstance.getModifier(attributeModifierUUID) != null
-			    && !ModHelper.GOETY.hasMod()) {
+					&& !ModHelper.GOETY.isLoaded()) {
 				attributeInstance.removeModifier(attributeModifierUUID);
 			}
 			attributeInstance = livingEntity.getAttribute(SOUL_CAP.get());
@@ -83,7 +83,7 @@ public class BagOfSoulsEnchantment extends DungeonsEnchantment {
 	private static void addAttribute(ItemStack itemStack, LivingEntity livingEntity, UUID attributeModifierUUID) {
 		int itemEnchantmentLevel = itemStack.getEnchantmentLevel(BAG_OF_SOULS.get());
 		if (itemEnchantmentLevel > 0) {
-			if (ModHelper.GOETY.hasMod()) {
+			if (ModHelper.GOETY.isLoaded()) {
 				AttributeInstance attributeInstance = livingEntity.getAttribute(SOUL_GATHERING.get());
 				if (attributeInstance != null
 						&& attributeInstance.getModifier(attributeModifierUUID) == null) {

@@ -154,7 +154,9 @@ dependencies {
     // Use the full Curios API jar at runtime
     runtimeOnly(fg.deobf("top.theillusivec4.curios:curios-forge:${curios_version}"))
 
-    implementation fg.deobf("curse.maven:dungeons-libraries-port-1605448:9233552")
+    implementation fg.deobf("curse.maven:dungeons-libraries-port-1605448:9805932")
+    implementation(fg.deobf("curse.maven:fragmentum-1123970:9202572"))
+    implementation 'org.jetbrains.kotlin:kotlin-stdlib:1.9.23'
 
     compileOnly(annotationProcessor("io.github.llamalad7:mixinextras-common:${mixinextras_version}"))
     implementation fg.deobf("curse.maven:parcool-482378:7760589")

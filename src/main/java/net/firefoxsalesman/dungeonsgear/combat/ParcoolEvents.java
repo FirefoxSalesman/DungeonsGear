@@ -21,7 +21,7 @@ public class ParcoolEvents {
 
 	@SubscribeEvent
 	public void onParcoolAction(ParCoolActionEvent.Start.Post event) {
-		GeneralHelper.PARCOOL.runWithMod(() -> {
+		GeneralHelper.PARCOOL.runIfLoaded(() -> () -> {
 			Player player = event.getPlayer();
 			Object action = event.getAction();
 			if (player != null && (action instanceof Roll || action instanceof Dodge)) {

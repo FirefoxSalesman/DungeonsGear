@@ -1,9 +1,5 @@
 package net.firefoxsalesman.dungeonsgear.utilities;
 
-import net.firefoxsalesman.dungeonslibs.utils.ModHelper;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.entity.EquipmentSlot;
-
 import static net.firefoxsalesman.dungeonsgear.DungeonsGear.MOD_ID;
 
 import java.util.AbstractMap;
@@ -12,10 +8,14 @@ import java.util.UUID;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
+import dev.obscuria.fragmentum.api.ModCompat;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.EquipmentSlot;
+
 public class GeneralHelper {
-	public static ModHelper PARCOOL = new ModHelper("parcool");
-	public static ModHelper BETTERCOMBAT = new ModHelper("bettercombat");
-	public static ModHelper COMBATROLL = new ModHelper("combatroll");
+	public static ModCompat PARCOOL = ModCompat.Companion.create("parcool");
+	public static ModCompat BETTERCOMBAT = ModCompat.Companion.create("bettercombat");
+	public static ModCompat COMBATROLL = ModCompat.Companion.create("combatroll");
 
 	public static ResourceLocation modLoc(String resource) {
 		return new ResourceLocation(MOD_ID, resource);
