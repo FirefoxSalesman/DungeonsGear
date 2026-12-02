@@ -67,7 +67,7 @@ public class DungeonsGear {
 		GearCapabilities.setupCapabilities();
 		AttributeInit.register(modEventBus);
 		SoundEventInit.init();
-		EntityTypeInit.register(modEventBus);
+		EntityTypeInit.init();
 		FMLJavaModLoadingContext.get().getModEventBus().addListener(this::initEntityTypeAttributes);
 		ItemInit.init();
 		MobEffectInit.init();

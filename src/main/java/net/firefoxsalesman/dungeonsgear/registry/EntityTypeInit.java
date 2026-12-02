@@ -1,15 +1,16 @@
 package net.firefoxsalesman.dungeonsgear.registry;
 
+import net.minecraft.core.registries.Registries;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
-import net.minecraftforge.registries.RegistryObject;
 
 import static net.firefoxsalesman.dungeonsgear.utilities.GeneralHelper.modLoc;
 
+import dev.obscuria.fragmentum.api.registry.Deferred;
 import net.firefoxsalesman.dungeonsgear.DungeonsGear;
 import net.firefoxsalesman.dungeonsgear.entities.ArtifactBeamEntity;
 import net.firefoxsalesman.dungeonsgear.entities.BuzzyNestEntity;
@@ -19,54 +20,52 @@ import net.firefoxsalesman.dungeonsgear.entities.SoulWizardOrbEntity;
 import net.firefoxsalesman.dungeonsgear.entities.TotemOfRegenerationEntity;
 import net.firefoxsalesman.dungeonsgear.entities.TotemOfShieldingEntity;
 import net.firefoxsalesman.dungeonsgear.entities.TotemOfSoulProtectionEntity;
+import net.firefoxsalesman.dungeonsgear.utilities.GeneralHelper;
 
 public final class EntityTypeInit {
 
-	private static final DeferredRegister<EntityType<?>> ENTITY_TYPES = DeferredRegister
-			.create(ForgeRegistries.ENTITY_TYPES, DungeonsGear.MOD_ID);
-
-	public static final RegistryObject<EntityType<BuzzyNestEntity>> BUZZY_NEST = registerTotem("buzzy_nest",
+	public static final Deferred<EntityType<BuzzyNestEntity>> BUZZY_NEST = registerTotem("buzzy_nest",
 			BuzzyNestEntity::new);
 
-	public static final RegistryObject<EntityType<TotemOfRegenerationEntity>> TOTEM_OF_REGENERATION = registerTotem(
+	public static final Deferred<EntityType<TotemOfRegenerationEntity>> TOTEM_OF_REGENERATION = registerTotem(
 			"totem_of_regeneration", TotemOfRegenerationEntity::new);
 
-	public static final RegistryObject<EntityType<TotemOfShieldingEntity>> TOTEM_OF_SHIELDING = registerTotem(
+	public static final Deferred<EntityType<TotemOfShieldingEntity>> TOTEM_OF_SHIELDING = registerTotem(
 			"totem_of_shielding", TotemOfShieldingEntity::new);
 
-	public static final RegistryObject<EntityType<TotemOfSoulProtectionEntity>> TOTEM_OF_SOUL_PROTECTION = registerTotem(
+	public static final Deferred<EntityType<TotemOfSoulProtectionEntity>> TOTEM_OF_SOUL_PROTECTION = registerTotem(
 			"totem_of_soul_protection", TotemOfSoulProtectionEntity::new);
 
-	public static final RegistryObject<EntityType<ArtifactBeamEntity>> BEAM_ENTITY = registerTotem("beam_entity",
+	public static final Deferred<EntityType<ArtifactBeamEntity>> BEAM_ENTITY = registerTotem("beam_entity",
 			ArtifactBeamEntity::new);
 
-	public static final RegistryObject<EntityType<FireworksDisplayEntity>> FIREWORKS_DISPLAY = registerTotem(
+	public static final Deferred<EntityType<FireworksDisplayEntity>> FIREWORKS_DISPLAY = registerTotem(
 			"fireworks_display", FireworksDisplayEntity::new);
 
-	public static final RegistryObject<EntityType<SoulWizardEntity>> SOUL_WIZARD = ENTITY_TYPES
-			.register("soul_wizard", () -> EntityType.Builder.of(SoulWizardEntity::new, MobCategory.MONSTER)
-					.sized(0.25F, 1.0F)
-					.clientTrackingRange(8)
-					.build(modLoc("soul_wizard").toString()));
+	public static final Deferred<EntityType<SoulWizardEntity>> SOUL_WIZARD = registerEntity("soul_wizard",
+			EntityType.Builder.of(SoulWizardEntity::new, MobCategory.MONSTER).sized(0.25F, 1.0F)
+					.clientTrackingRange(8));
 
-	public static final RegistryObject<EntityType<SoulWizardOrbEntity>> SOUL_WIZARD_ORB = ENTITY_TYPES.register(
+	public static final Deferred<EntityType<SoulWizardOrbEntity>> SOUL_WIZARD_ORB = registerEntity(
 			"soul_wizard_orb",
-			() -> EntityType.Builder.<SoulWizardOrbEntity>of(SoulWizardOrbEntity::new, MobCategory.MISC)
-					.fireImmune()
-					.sized(0.3F, 0.3F)
-					.updateInterval(1)
-					.build(modLoc("soul_wizard_orb").toString()));
+			EntityType.Builder.<SoulWizardOrbEntity>of(SoulWizardOrbEntity::new, MobCategory.MISC)
+					.fireImmune().sized(0.3F, 0.3F).updateInterval(1));
 
-	private static <P extends Entity> RegistryObject<EntityType<P>> registerTotem(String name,
+	private static <P extends Entity> Deferred<EntityType<P>> registerTotem(String name,
 			EntityType.EntityFactory<P> factory) {
-		return ENTITY_TYPES.register(name,
-				() -> EntityType.Builder.<P>of(factory, MobCategory.MISC).fireImmune()
+		return registerEntity(name,
+				EntityType.Builder.<P>of(factory, MobCategory.MISC).fireImmune()
 						.setShouldReceiveVelocityUpdates(false).sized(2.0F, 1.0F)
-						.clientTrackingRange(6).updateInterval(2)
-						.build(modLoc(name).toString()));
+						.clientTrackingRange(6).updateInterval(2));
 	}
 
-	public static void register(IEventBus eventBus) {
-		ENTITY_TYPES.register(eventBus);
+	public static void init() {
+	}
+
+	private static <T extends Entity> Deferred<EntityType<T>> registerEntity(String key,
+			EntityType.Builder<T> builder) {
+		return DungeonsGear.REGISTRAR.register(Registries.ENTITY_TYPE,
+				GeneralHelper.modLoc(key), () -> builder.build(modLoc(key).toString())).as();
+
 	}
 }
