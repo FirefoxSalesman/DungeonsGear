@@ -65,7 +65,7 @@ public class DungeonsGear {
 		PROXY = DistExecutor.safeRunForDist(() -> ClientProxy::new, () -> CommonProxy::new);
 		ParticleInit.init();
 		GearCapabilities.setupCapabilities();
-		AttributeInit.register(modEventBus);
+		AttributeInit.init();
 		SoundEventInit.init();
 		EntityTypeInit.init();
 		FMLJavaModLoadingContext.get().getModEventBus().addListener(this::initEntityTypeAttributes);

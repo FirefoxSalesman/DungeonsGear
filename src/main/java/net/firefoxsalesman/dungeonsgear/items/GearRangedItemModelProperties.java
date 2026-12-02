@@ -5,7 +5,7 @@ import net.firefoxsalesman.dungeonslibs.items.RangedItemModelProperties;
 
 public class GearRangedItemModelProperties {
 	public static void init() {
-		ItemInit.RANGED_WEAPONS.forEach((resourceLocation, itemRegistryObject) -> RangedItemModelProperties
-				.addRangedModelProperties(itemRegistryObject));
+		ItemInit.RANGED_WEAPONS.forEach((resourceLocation, itemDeferred) -> RangedItemModelProperties
+				.addRangedModelProperties(itemDeferred));
 	}
 }

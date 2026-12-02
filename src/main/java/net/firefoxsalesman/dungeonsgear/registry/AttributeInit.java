@@ -1,45 +1,35 @@
 package net.firefoxsalesman.dungeonsgear.registry;
 
-import net.firefoxsalesman.dungeonsgear.DungeonsGear;
-import net.minecraft.world.entity.ai.attributes.Attribute;
-import net.minecraft.world.entity.ai.attributes.RangedAttribute;
-import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.registries.DeferredRegister;
-import net.minecraftforge.registries.ForgeRegistries;
-import net.minecraftforge.registries.RegistryObject;
 import static net.firefoxsalesman.dungeonsgear.DungeonsGear.MOD_ID;
 
+import dev.obscuria.fragmentum.api.registry.Deferred;
+import net.firefoxsalesman.dungeonsgear.DungeonsGear;
+import net.firefoxsalesman.dungeonsgear.utilities.GeneralHelper;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.world.entity.ai.attributes.Attribute;
+import net.minecraft.world.entity.ai.attributes.RangedAttribute;
+
 public class AttributeInit {
+	public static final Deferred<Attribute> ATTACK_REACH = mkAttribute("attack_reach", 3.0D);
 
-	private static final DeferredRegister<Attribute> ATTRIBUTES = DeferredRegister.create(
-			ForgeRegistries.ATTRIBUTES,
-			DungeonsGear.MOD_ID);
+	public static final Deferred<Attribute> ROLL_COOLDOWN = mkAttribute("roll_cooldown", 180.0D);
 
-	public static final RegistryObject<Attribute> ATTACK_REACH = ATTRIBUTES.register("attack_reach",
-			() -> new RangedAttribute(
-					"attribute.name.generic." + MOD_ID + ".attackReach",
-					3.0D,
-					0.0D,
-					1024.0D)
-					.setSyncable(true));
+	public static final Deferred<Attribute> ROLL_LIMIT = mkAttribute("roll_limit", 1.0D);
 
-	public static final RegistryObject<Attribute> ROLL_COOLDOWN = ATTRIBUTES.register("roll_cooldown",
-			() -> new RangedAttribute(
-					"attribute.name.generic." + MOD_ID + ".roll_cooldown",
-					180.0D,
-					0.0D,
-					1024.0D)
-					.setSyncable(true));
+	/**
+	 * Registers a new attribute with the given name & default value.
+	 */
+	private static Deferred<Attribute> mkAttribute(String name, double defaultValue) {
+		StringBuffer sb = new StringBuffer();
+		sb.append("attribute.name.generic.");
+		sb.append(MOD_ID);
+		sb.append(".");
+		sb.append(name);
+		Attribute attribute = new RangedAttribute(sb.toString(), defaultValue, 0.0D, 1024.0D).setSyncable(true);
+		return DungeonsGear.REGISTRAR.register(Registries.ATTRIBUTE, GeneralHelper.modLoc(name),
+				() -> attribute);
+	}
 
-	public static final RegistryObject<Attribute> ROLL_LIMIT = ATTRIBUTES.register("roll_limit",
-			() -> new RangedAttribute(
-					"attribute.name.generic." + MOD_ID + ".roll_limit",
-					1.0D,
-					0.0D,
-					1024.0D)
-					.setSyncable(true));
-
-	public static void register(IEventBus eventBus) {
-		ATTRIBUTES.register(eventBus);
+	public static void init() {
 	}
 }
