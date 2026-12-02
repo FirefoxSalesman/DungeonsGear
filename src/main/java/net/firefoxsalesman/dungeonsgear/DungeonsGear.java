@@ -70,7 +70,7 @@ public class DungeonsGear {
 		EntityTypeInit.register(modEventBus);
 		FMLJavaModLoadingContext.get().getModEventBus().addListener(this::initEntityTypeAttributes);
 		ItemInit.init();
-		MobEffectInit.register(modEventBus);
+		MobEffectInit.init();
 		EnchantmentInit.register(modEventBus);
 		ModLootFunctionTypes.register(modEventBus);
 

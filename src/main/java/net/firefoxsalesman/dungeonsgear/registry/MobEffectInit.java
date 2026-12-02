@@ -1,45 +1,45 @@
 package net.firefoxsalesman.dungeonsgear.registry;
 
-import static net.firefoxsalesman.dungeonsgear.DungeonsGear.MOD_ID;
-
+import dev.obscuria.fragmentum.api.registry.Deferred;
+import kotlin.jvm.functions.Function0;
+import net.firefoxsalesman.dungeonsgear.DungeonsGear;
 import net.firefoxsalesman.dungeonsgear.effects.CustomEffect;
 import net.firefoxsalesman.dungeonsgear.effects.PartyStarterEffect;
 import net.firefoxsalesman.dungeonsgear.effects.ShieldingEffect;
+import net.firefoxsalesman.dungeonsgear.utilities.GeneralHelper;
 import net.firefoxsalesman.dungeonslibs.attribute.AttributeRegistry;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
-import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.registries.DeferredRegister;
-import net.minecraftforge.registries.ForgeRegistries;
-import net.minecraftforge.registries.RegistryObject;
 
 public class MobEffectInit {
-	private static final DeferredRegister<MobEffect> MOB_EFFECTS = DeferredRegister
-			.create(ForgeRegistries.MOB_EFFECTS, MOD_ID);
-
-	public static RegistryObject<MobEffect> SHIELDING = MOB_EFFECTS.register("shielding",
+	public static Deferred<MobEffect> SHIELDING = registerMobEffects("shielding",
 			() -> new ShieldingEffect(MobEffectCategory.BENEFICIAL, 10044730));
-	public static RegistryObject<MobEffect> SOUL_PROTECTION = MOB_EFFECTS.register("soul_protection",
+	public static Deferred<MobEffect> SOUL_PROTECTION = registerMobEffects("soul_protection",
 			() -> new CustomEffect(MobEffectCategory.BENEFICIAL, 2445989));
-	public static RegistryObject<MobEffect> STUNNED = MOB_EFFECTS.register("stunned",
+	public static Deferred<MobEffect> STUNNED = registerMobEffects("stunned",
 			() -> new CustomEffect(MobEffectCategory.HARMFUL, 4738376));
-	public static RegistryObject<MobEffect> PARTY_STARTER = MOB_EFFECTS.register("party_starter",
+	public static Deferred<MobEffect> PARTY_STARTER = registerMobEffects("party_starter",
 			() -> new PartyStarterEffect(MobEffectCategory.BENEFICIAL, 0xE25822));
-	public static RegistryObject<MobEffect> VOID_STRIKE = MOB_EFFECTS.register("void_strike",
+	public static Deferred<MobEffect> VOID_STRIKE = registerMobEffects("void_strike",
 			() -> new CustomEffect(MobEffectCategory.HARMFUL, 0X272736));
-	public static RegistryObject<MobEffect> VOID_SHOT = MOB_EFFECTS.register("void_shot",
+	public static Deferred<MobEffect> VOID_SHOT = registerMobEffects("void_shot",
 			() -> new CustomEffect(MobEffectCategory.HARMFUL, 0X272736));
-	public static RegistryObject<MobEffect> DYNAMO = MOB_EFFECTS.register("dynamo",
+	public static Deferred<MobEffect> DYNAMO = registerMobEffects("dynamo",
 			() -> new CustomEffect(MobEffectCategory.BENEFICIAL, 0xFFBB2E));
-	public static RegistryObject<MobEffect> LIFE_STEAL = MOB_EFFECTS.register("life_steal",
+	public static Deferred<MobEffect> LIFE_STEAL = registerMobEffects("life_steal",
 			() -> new CustomEffect(MobEffectCategory.BENEFICIAL, 0x660901).addAttributeModifier(
 					AttributeRegistry.LIFE_STEAL.get(), "ba815a35-c0d4-4bbd-b932-76a916d44eb9",
 					0.05F, AttributeModifier.Operation.ADDITION));
-	public static RegistryObject<MobEffect> BOW_CHARGE = MOB_EFFECTS.register("bow_charge",
+	public static Deferred<MobEffect> BOW_CHARGE = registerMobEffects("bow_charge",
 			() -> new CustomEffect(MobEffectCategory.BENEFICIAL, 0x3571D4));
 
-	public static void register(IEventBus event) {
-		MOB_EFFECTS.register(event);
+	private static Deferred<MobEffect> registerMobEffects(String name, Function0<? extends MobEffect> fn) {
+		return DungeonsGear.REGISTRAR.register(Registries.MOB_EFFECT, GeneralHelper.modLoc(name), fn);
+	}
+
+	public static void init() {
+
 	}
 }
