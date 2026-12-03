@@ -72,7 +72,7 @@ public class DungeonsGear {
 		ItemInit.init();
 		MobEffectInit.init();
 		EnchantmentInit.init();
-		ModLootFunctionTypes.register(modEventBus);
+		ModLootFunctionTypes.init();
 
 		GeneralHelper.PARCOOL.runIfLoaded(() -> () -> new ParcoolEvents().register());
 	}

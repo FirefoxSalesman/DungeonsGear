@@ -1,26 +1,23 @@
 package net.firefoxsalesman.dungeonsgear.loot;
 
+import dev.obscuria.fragmentum.api.registry.Deferred;
 import net.firefoxsalesman.dungeonsgear.DungeonsGear;
+import net.firefoxsalesman.dungeonsgear.utilities.GeneralHelper;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.storage.loot.Serializer;
 import net.minecraft.world.level.storage.loot.functions.LootItemFunction;
 import net.minecraft.world.level.storage.loot.functions.LootItemFunctionType;
-import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.registries.DeferredRegister;
-import net.minecraftforge.registries.RegistryObject;
 
 public class ModLootFunctionTypes {
-	private static final DeferredRegister<LootItemFunctionType> LOOT_FUNCTIONS = DeferredRegister
-			.create(Registries.LOOT_FUNCTION_TYPE, DungeonsGear.MOD_ID);
-	public static final RegistryObject<LootItemFunctionType> ADD_POTION = register("add_potion",
+	public static final Deferred<LootItemFunctionType> ADD_POTION = register("add_potion",
 			new AddPotionLootFunction.Serializer());
 
-	public static void register(IEventBus bus) {
-		LOOT_FUNCTIONS.register(bus);
+	public static void init() {
 	}
 
-	private static RegistryObject<LootItemFunctionType> register(final String name,
+	private static Deferred<LootItemFunctionType> register(final String name,
 			final Serializer<? extends LootItemFunction> serializer) {
-		return LOOT_FUNCTIONS.register(name, () -> new LootItemFunctionType(serializer));
+		return DungeonsGear.REGISTRAR.register(Registries.LOOT_FUNCTION_TYPE, GeneralHelper.modLoc(name),
+				() -> new LootItemFunctionType(serializer));
 	}
 }
