@@ -15,6 +15,7 @@ import net.firefoxsalesman.dungeonsgear.items.GearRangedItemModelProperties;
 import net.firefoxsalesman.dungeonsgear.loot.ModLootFunctionTypes;
 import net.firefoxsalesman.dungeonsgear.network.NetworkHandler;
 import net.firefoxsalesman.dungeonsgear.registry.AttributeInit;
+import net.firefoxsalesman.dungeonsgear.registry.ClientInit;
 import net.firefoxsalesman.dungeonsgear.registry.EnchantmentInit;
 import net.firefoxsalesman.dungeonsgear.registry.EntityTypeInit;
 import net.firefoxsalesman.dungeonsgear.registry.ItemInit;
@@ -73,6 +74,7 @@ public class DungeonsGear {
 		MobEffectInit.init();
 		EnchantmentInit.init();
 		ModLootFunctionTypes.init();
+		ClientInit.init();
 
 		GeneralHelper.PARCOOL.runIfLoaded(() -> () -> new ParcoolEvents().register());
 	}
