@@ -9,7 +9,6 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.network.PacketDistributor;
 
 public class ShockPowderItem extends ArtifactItem {
 	public ShockPowderItem(Properties properties) {
@@ -22,8 +21,7 @@ public class ShockPowderItem extends ArtifactItem {
 
 		AreaOfEffectHelper.stunNearbyEnemies(c.getLevel(), playerIn, 5);
 		itemstack.hurtAndBreak(1, playerIn,
-				(entity) -> NetworkHandler.INSTANCE.send(
-						PacketDistributor.TRACKING_ENTITY_AND_SELF.with(() -> entity),
+				(entity) -> NetworkHandler.sendToAllTrackingAndSelf(entity,
 						new BreakItemMessage(entity.getId(), itemstack)));
 
 		ArtifactItem.putArtifactOnCooldown(playerIn, itemstack.getItem());

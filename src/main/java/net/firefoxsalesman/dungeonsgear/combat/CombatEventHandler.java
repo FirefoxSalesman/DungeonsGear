@@ -1,7 +1,7 @@
 package net.firefoxsalesman.dungeonsgear.combat;
 
+import dev.obscuria.fragmentum.api.network.FragmentumNetworking;
 import net.firefoxsalesman.dungeonsgear.items.interfaces.IDualWieldWeapon;
-import net.firefoxsalesman.dungeonsgear.network.NetworkHandler;
 import net.firefoxsalesman.dungeonsgear.network.PacketOffhandAttack;
 import net.firefoxsalesman.dungeonsgear.registry.AttributeInit;
 import net.minecraft.client.Minecraft;
@@ -35,7 +35,7 @@ public class CombatEventHandler {
 					EntityHitResult entityRayTrace = (EntityHitResult) rayTrace;
 					Entity entityHit = entityRayTrace.getEntity();
 					if (entityHit != player && entityHit != player.getVehicle()) {
-						NetworkHandler.INSTANCE.sendToServer(
+						FragmentumNetworking.INSTANCE.sendToServer(
 								new PacketOffhandAttack(entityHit.getId()));
 					}
 

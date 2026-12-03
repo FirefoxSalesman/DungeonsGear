@@ -1,14 +1,13 @@
 package net.firefoxsalesman.dungeonsgear.network.entity;
 
+import dev.obscuria.fragmentum.api.network.PacketPayload;
 import net.firefoxsalesman.dungeonsgear.entities.ArtifactBeamEntity;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
-import net.minecraftforge.network.NetworkEvent;
+import net.minecraft.world.entity.player.Player;
 
-import java.util.function.Supplier;
-
-public class PlayerBeamMessage {
+public class PlayerBeamMessage implements PacketPayload {
 
 	private final int beamEntityID;
 	private final double positionX;
@@ -18,6 +17,12 @@ public class PlayerBeamMessage {
 	private final float yRot;
 	private final float xRotO;
 	private final float yRotO;
+
+	public static final PacketPayload.Info<PlayerBeamMessage> INFO = new PacketPayload.Info<>(
+			PlayerBeamMessage.class,
+			PlayerBeamMessage::encode,
+			PlayerBeamMessage::decode,
+			PlayerBeamMessage::handle);
 
 	public PlayerBeamMessage(ArtifactBeamEntity artifactBeamEntity) {
 		this.beamEntityID = artifactBeamEntity.getId();
@@ -42,7 +47,7 @@ public class PlayerBeamMessage {
 		this.yRotO = yRotO;
 	}
 
-	public static void encode(PlayerBeamMessage packet, FriendlyByteBuf buf) {
+	private static void encode(PlayerBeamMessage packet, FriendlyByteBuf buf) {
 		buf.writeInt(packet.beamEntityID);
 		buf.writeDouble(packet.positionX);
 		buf.writeDouble(packet.positionY);
@@ -53,7 +58,7 @@ public class PlayerBeamMessage {
 		buf.writeFloat(packet.yRotO);
 	}
 
-	public static PlayerBeamMessage decode(FriendlyByteBuf buf) {
+	private static PlayerBeamMessage decode(FriendlyByteBuf buf) {
 		return new PlayerBeamMessage(
 				buf.readInt(),
 				buf.readDouble(),
@@ -65,28 +70,26 @@ public class PlayerBeamMessage {
 				buf.readFloat());
 	}
 
-	public static class PlayerBeamMessageHandler {
-		public static void handle(PlayerBeamMessage packet, Supplier<NetworkEvent.Context> ctx) {
-			if (packet != null) {
-				ctx.get().setPacketHandled(true);
-				ctx.get().enqueueWork(() -> {
-					ServerPlayer player = ctx.get().getSender();
-					if (player != null) {
-						Entity entity = player.level().getEntity(packet.beamEntityID);
-						if (entity instanceof ArtifactBeamEntity) {
-							ArtifactBeamEntity artifactBeamEntity = (ArtifactBeamEntity) entity;
-							if (artifactBeamEntity.getOwner() != player)
-								return;
-							artifactBeamEntity.setPos(packet.positionX, packet.positionY,
-									packet.positionZ);
-							artifactBeamEntity.setXRot(packet.xRot);
-							artifactBeamEntity.setYRot(packet.yRot);
-							artifactBeamEntity.xRotO = packet.xRotO;
-							artifactBeamEntity.yRotO = packet.yRotO;
-						}
-					}
-				});
-			}
-		}
+	private static void handle(Player player, PlayerBeamMessage packet) {
+		if (!(player instanceof ServerPlayer serverPlayer))
+			return;
+
+		Entity entity = serverPlayer.level().getEntity(packet.beamEntityID);
+		if (!(entity instanceof ArtifactBeamEntity artifactBeamEntity))
+			return;
+
+		if (artifactBeamEntity.getOwner() != serverPlayer)
+			return;
+
+		artifactBeamEntity.setPos(packet.positionX, packet.positionY, packet.positionZ);
+		artifactBeamEntity.setXRot(packet.xRot);
+		artifactBeamEntity.setYRot(packet.yRot);
+		artifactBeamEntity.xRotO = packet.xRotO;
+		artifactBeamEntity.yRotO = packet.yRotO;
+	}
+
+	@Override
+	public Info<?> info() {
+		return INFO;
 	}
 }

@@ -17,7 +17,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.network.PacketDistributor;
 
 import java.util.List;
 
@@ -76,8 +75,7 @@ public class LightFeatherItem extends ArtifactItem {
 		}
 
 		itemstack.hurtAndBreak(1, playerIn,
-				(entity) -> NetworkHandler.INSTANCE.send(
-						PacketDistributor.TRACKING_ENTITY_AND_SELF.with(() -> entity),
+				(entity) -> NetworkHandler.sendToAllTrackingAndSelf(entity,
 						new BreakItemMessage(entity.getId(), itemstack)));
 		ArtifactItem.putArtifactOnCooldown(playerIn, itemstack.getItem());
 		return new InteractionResultHolder<>(InteractionResult.SUCCESS, itemstack);

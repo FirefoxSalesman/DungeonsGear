@@ -1,11 +1,11 @@
 package net.firefoxsalesman.dungeonsgear.entities;
 
+import dev.obscuria.fragmentum.api.network.FragmentumNetworking;
 import net.firefoxsalesman.dungeonsgear.items.artifacts.beacon.AbstractBeaconItem;
 import net.firefoxsalesman.dungeonsgear.items.artifacts.beacon.BeamColor;
 import net.firefoxsalesman.dungeonsgear.network.entity.PlayerBeamMessage;
 import net.firefoxsalesman.dungeonslibs.capabilities.artifact.ArtifactUsage;
 import net.firefoxsalesman.dungeonslibs.capabilities.artifact.ArtifactUsageHelper;
-import net.firefoxsalesman.dungeonsgear.network.NetworkHandler;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.FriendlyByteBuf;
@@ -83,7 +83,7 @@ public class ArtifactBeamEntity extends Entity implements IEntityAdditionalSpawn
 		}
 		if (this.owner instanceof Player && this.level().isClientSide()) {
 			updatePositionAndRotation();
-			NetworkHandler.INSTANCE.sendToServer(new PlayerBeamMessage(this));
+			FragmentumNetworking.INSTANCE.sendToServer(new PlayerBeamMessage(this));
 		} else if (!(this.owner instanceof Player) && !this.level().isClientSide()) {
 			updatePositionAndRotation();
 		}

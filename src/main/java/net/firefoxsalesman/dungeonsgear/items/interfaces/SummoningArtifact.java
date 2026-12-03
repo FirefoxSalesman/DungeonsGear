@@ -20,7 +20,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraftforge.network.PacketDistributor;
 
 public interface SummoningArtifact<E extends Entity> {
 	default InteractionResultHolder<ItemStack> procSummoningArtifact(ArtifactUseContext itemUseContext) {
@@ -47,8 +46,7 @@ public interface SummoningArtifact<E extends Entity> {
 						this.getSummonType());
 				if (summonEntity != null) {
 					this.onSummoned(player, summonEntity);
-					itemStack.hurtAndBreak(1, player, (entity) -> NetworkHandler.INSTANCE.send(
-							PacketDistributor.TRACKING_ENTITY_AND_SELF.with(() -> entity),
+					itemStack.hurtAndBreak(1, player, (entity) -> NetworkHandler.sendToAllTrackingAndSelf(entity,
 							new BreakItemMessage(entity.getId(), itemStack)));
 					ArtifactItem.putArtifactOnCooldown(player, itemStack.getItem());
 				} else {

@@ -1,34 +1,31 @@
 package net.firefoxsalesman.dungeonsgear.network;
 
+import dev.obscuria.fragmentum.api.network.FragmentumNetworking;
+import dev.obscuria.fragmentum.api.network.PacketPayload;
+import dev.obscuria.fragmentum.api.network.PayloadRegistrar;
+import net.firefoxsalesman.dungeonsgear.DungeonsGear;
 import net.firefoxsalesman.dungeonsgear.network.entity.PlayerBeamMessage;
-import net.firefoxsalesman.dungeonsgear.utilities.GeneralHelper;
-import net.minecraftforge.network.NetworkRegistry;
-import net.minecraftforge.network.simple.SimpleChannel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.Entity;
 
 public class NetworkHandler {
-	public static final SimpleChannel INSTANCE = NetworkRegistry.ChannelBuilder.named(
-			GeneralHelper.modLoc("network"))
-			.clientAcceptedVersions("1"::equals)
-			.serverAcceptedVersions("1"::equals)
-			.networkProtocolVersion(() -> "1")
-			.simpleChannel();
-
-	protected static int PACKET_COUNTER = 0;
 
 	public NetworkHandler() {
 	}
 
 	public static void init() {
-		INSTANCE.registerMessage(incrementAndGetPacketCounter(), PacketOffhandAttack.class,
-				PacketOffhandAttack::encode,
-				PacketOffhandAttack::decode, PacketOffhandAttack.OffhandHandler::handle);
-
-		INSTANCE.registerMessage(incrementAndGetPacketCounter(), PlayerBeamMessage.class,
-				PlayerBeamMessage::encode, PlayerBeamMessage::decode,
-				PlayerBeamMessage.PlayerBeamMessageHandler::handle);
+		PayloadRegistrar registrar = FragmentumNetworking.INSTANCE.registrar(DungeonsGear.MOD_ID);
+		registrar.registerServerbound(PacketOffhandAttack.INFO);
+		registrar.registerServerbound(PlayerBeamMessage.INFO);
 	}
 
-	public static int incrementAndGetPacketCounter() {
-		return PACKET_COUNTER++;
+	/**
+	 * Fragmentum can only send to the players tracking an entity, but these
+	 * messages also need to reach the entity itself when it is a player.
+	 */
+	public static void sendToAllTrackingAndSelf(Entity entity, PacketPayload packet) {
+		FragmentumNetworking.INSTANCE.sendToAllTracking(entity, packet);
+		if (entity instanceof ServerPlayer player)
+			FragmentumNetworking.INSTANCE.sendTo(player, packet);
 	}
 }

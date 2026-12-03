@@ -10,7 +10,6 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.network.PacketDistributor;
 
 public class GhostCloakItem extends ArtifactItem {
 	public GhostCloakItem(Properties properties) {
@@ -38,8 +37,7 @@ public class GhostCloakItem extends ArtifactItem {
 		// comboCap.setGhostForm(true);
 
 		itemstack.hurtAndBreak(1, playerIn,
-				(entity) -> NetworkHandler.INSTANCE.send(
-						PacketDistributor.TRACKING_ENTITY_AND_SELF.with(() -> entity),
+				(entity) -> NetworkHandler.sendToAllTrackingAndSelf(entity,
 						new BreakItemMessage(entity.getId(), itemstack)));
 
 		ArtifactItem.putArtifactOnCooldown(playerIn, itemstack.getItem());

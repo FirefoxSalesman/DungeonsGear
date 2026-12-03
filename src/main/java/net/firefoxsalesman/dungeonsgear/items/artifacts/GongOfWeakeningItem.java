@@ -11,7 +11,6 @@ import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import net.minecraftforge.network.PacketDistributor;
 
 public class GongOfWeakeningItem extends ArtifactItem {
 	public GongOfWeakeningItem(Properties properties) {
@@ -27,8 +26,7 @@ public class GongOfWeakeningItem extends ArtifactItem {
 		AreaOfEffectHelper.weakenAndMakeNearbyEnemiesVulnerable(playerIn, world, 5);
 
 		itemstack.hurtAndBreak(1, playerIn,
-				(entity) -> NetworkHandler.INSTANCE.send(
-						PacketDistributor.TRACKING_ENTITY_AND_SELF.with(() -> entity),
+				(entity) -> NetworkHandler.sendToAllTrackingAndSelf(entity,
 						new BreakItemMessage(entity.getId(), itemstack)));
 
 		ArtifactItem.putArtifactOnCooldown(playerIn, itemstack.getItem());

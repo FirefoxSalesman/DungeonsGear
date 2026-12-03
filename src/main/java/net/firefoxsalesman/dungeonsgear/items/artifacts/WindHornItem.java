@@ -11,7 +11,6 @@ import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import net.minecraftforge.network.PacketDistributor;
 
 public class WindHornItem extends ArtifactItem {
 	public WindHornItem(Properties properties) {
@@ -26,8 +25,7 @@ public class WindHornItem extends ArtifactItem {
 		SoundHelper.playHornSound(playerIn);
 		AreaOfEffectHelper.knockbackNearbyEnemies(worldIn, playerIn, 5);
 		itemstack.hurtAndBreak(1, playerIn,
-				(entity) -> NetworkHandler.INSTANCE.send(
-						PacketDistributor.TRACKING_ENTITY_AND_SELF.with(() -> entity),
+				(entity) -> NetworkHandler.sendToAllTrackingAndSelf(entity,
 						new BreakItemMessage(entity.getId(), itemstack)));
 
 		ArtifactItem.putArtifactOnCooldown(playerIn, itemstack.getItem());

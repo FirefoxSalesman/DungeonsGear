@@ -19,7 +19,6 @@ import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.network.PacketDistributor;
 
 import java.util.UUID;
 
@@ -66,8 +65,7 @@ public class SoulHealerItem extends ArtifactItem implements ISoulConsumer {
 		if (toHeal > 0 && SoulCasterHelper.consumeSouls(playerEntity, toHeal * 10)) {
 			target.heal(toHeal);
 			itemStack.hurtAndBreak(1, playerEntity,
-					(entity) -> NetworkHandler.INSTANCE.send(
-							PacketDistributor.TRACKING_ENTITY_AND_SELF.with(() -> entity),
+					(entity) -> NetworkHandler.sendToAllTrackingAndSelf(entity,
 							new BreakItemMessage(entity.getId(), itemStack)));
 			ArtifactItem.putArtifactOnCooldown(playerEntity, itemStack.getItem());
 			PROXY.spawnParticles(target, ParticleTypes.HEART);

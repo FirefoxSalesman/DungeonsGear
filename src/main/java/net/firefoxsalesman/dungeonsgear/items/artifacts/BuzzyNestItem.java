@@ -21,7 +21,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraftforge.network.PacketDistributor;
 
 public class BuzzyNestItem extends ArtifactItem {
 
@@ -56,9 +55,7 @@ public class BuzzyNestItem extends ArtifactItem {
 					buzzyNestEntity.setOwner(itemUseContextPlayer);
 					itemUseContextPlayer.level().addFreshEntity(buzzyNestEntity);
 					itemUseContextItem.hurtAndBreak(1, itemUseContextPlayer,
-							(entity) -> NetworkHandler.INSTANCE.send(
-									PacketDistributor.TRACKING_ENTITY_AND_SELF
-											.with(() -> entity),
+							(entity) -> NetworkHandler.sendToAllTrackingAndSelf(entity,
 									new BreakItemMessage(entity.getId(),
 											itemUseContextItem)));
 					ArtifactItem.putArtifactOnCooldown(itemUseContextPlayer,

@@ -17,7 +17,6 @@ import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.network.PacketDistributor;
 
 import java.util.UUID;
 
@@ -41,8 +40,7 @@ public class TormentQuiverItem extends ArtifactItem implements ISoulConsumer {
 			comboCap.setTormentArrowCount(3);
 
 			itemStack.hurtAndBreak(1, playerIn,
-					(entity) -> NetworkHandler.INSTANCE.send(
-							PacketDistributor.TRACKING_ENTITY_AND_SELF.with(() -> entity),
+					(entity) -> NetworkHandler.sendToAllTrackingAndSelf(entity,
 							new BreakItemMessage(entity.getId(), itemStack)));
 
 			ArtifactItem.putArtifactOnCooldown(playerIn, itemStack.getItem());

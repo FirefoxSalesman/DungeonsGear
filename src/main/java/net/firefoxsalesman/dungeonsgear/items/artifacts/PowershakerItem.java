@@ -10,7 +10,6 @@ import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.network.PacketDistributor;
 
 public class PowershakerItem extends ArtifactItem {
 	public PowershakerItem(Properties properties) {
@@ -24,8 +23,7 @@ public class PowershakerItem extends ArtifactItem {
 		MobEffectInstance partyStarter = new MobEffectInstance(MobEffectInit.PARTY_STARTER.get(), 15 * 20, 4);
 		playerIn.addEffect(partyStarter);
 		itemstack.hurtAndBreak(1, playerIn,
-				(entity) -> NetworkHandler.INSTANCE.send(
-						PacketDistributor.TRACKING_ENTITY_AND_SELF.with(() -> entity),
+				(entity) -> NetworkHandler.sendToAllTrackingAndSelf(entity,
 						new BreakItemMessage(entity.getId(), itemstack)));
 		ArtifactItem.putArtifactOnCooldown(playerIn, itemstack.getItem());
 		return new InteractionResultHolder<>(InteractionResult.SUCCESS, itemstack);

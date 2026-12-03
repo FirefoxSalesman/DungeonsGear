@@ -1,5 +1,6 @@
 package net.firefoxsalesman.dungeonsgear.items.artifacts.beacon;
 
+import dev.obscuria.fragmentum.api.network.FragmentumNetworking;
 import net.firefoxsalesman.dungeonsgear.entities.ArtifactBeamEntity;
 import net.firefoxsalesman.dungeonsgear.utilities.SoundHelper;
 import net.firefoxsalesman.dungeonslibs.capabilities.artifact.ArtifactUsage;
@@ -7,7 +8,6 @@ import net.firefoxsalesman.dungeonslibs.capabilities.artifact.ArtifactUsageHelpe
 import net.firefoxsalesman.dungeonslibs.integration.curios.client.message.CuriosArtifactStopMessage;
 import net.firefoxsalesman.dungeonslibs.items.artifacts.ArtifactItem;
 import net.firefoxsalesman.dungeonslibs.items.artifacts.ArtifactUseContext;
-import net.firefoxsalesman.dungeonslibs.network.NetworkHandler;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.InteractionResultHolder;
@@ -18,7 +18,6 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import net.minecraftforge.network.PacketDistributor;
 
 import java.util.List;
 
@@ -114,8 +113,7 @@ public abstract class AbstractBeaconItem extends ArtifactItem {
 				livingEntity.removeEffect(MobEffects.MOVEMENT_SLOWDOWN);
 			}
 			if (livingEntity instanceof ServerPlayer serverPlayer) {
-				NetworkHandler.INSTANCE.send(PacketDistributor.PLAYER.with(() -> serverPlayer),
-						new CuriosArtifactStopMessage());
+				FragmentumNetworking.INSTANCE.sendTo(serverPlayer, new CuriosArtifactStopMessage());
 			}
 		}
 	}

@@ -20,7 +20,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraftforge.network.PacketDistributor;
 
 import java.util.UUID;
 
@@ -60,9 +59,7 @@ public class TotemOfSoulProtectionItem extends ArtifactItem implements ISoulCons
 						itemUseContextPlayer.level()
 								.addFreshEntity(totemOfSoulProtectionEntity);
 						itemUseContextItem.hurtAndBreak(1, itemUseContextPlayer,
-								(entity) -> NetworkHandler.INSTANCE.send(
-										PacketDistributor.TRACKING_ENTITY_AND_SELF
-												.with(() -> entity),
+								(entity) -> NetworkHandler.sendToAllTrackingAndSelf(entity,
 										new BreakItemMessage(entity.getId(),
 												itemUseContextItem)));
 						ArtifactItem.putArtifactOnCooldown(itemUseContextPlayer,

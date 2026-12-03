@@ -18,7 +18,6 @@ import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.network.PacketDistributor;
 
 import java.util.UUID;
 
@@ -39,8 +38,7 @@ public class HarvesterItem extends ArtifactItem implements ISoulConsumer {
 			AOECloudHelper.spawnExplosionCloud(playerIn, playerIn, 3.0F);
 			AreaOfEffectHelper.causeMagicExplosionAttack(playerIn, playerIn, 15, 3.0F);
 			itemStack.hurtAndBreak(1, playerIn,
-					(entity) -> NetworkHandler.INSTANCE.send(
-							PacketDistributor.TRACKING_ENTITY_AND_SELF.with(() -> entity),
+					(entity) -> NetworkHandler.sendToAllTrackingAndSelf(entity,
 							new BreakItemMessage(entity.getId(), itemStack)));
 			ArtifactItem.putArtifactOnCooldown(playerIn, itemStack.getItem());
 		}
