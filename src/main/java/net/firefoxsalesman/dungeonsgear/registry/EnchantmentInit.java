@@ -1,16 +1,8 @@
 package net.firefoxsalesman.dungeonsgear.registry;
 
-import net.firefoxsalesman.dungeonsgear.enchantments.ranged.VoidShotEnchantment;
-import net.firefoxsalesman.dungeonsgear.enchantments.armor.chest.RecyclerEnchantment;
-
-import net.minecraft.world.item.enchantment.Enchantment;
-import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.registries.DeferredRegister;
-import net.minecraftforge.registries.ForgeRegistries;
-import net.minecraftforge.registries.RegistryObject;
-
-import static net.firefoxsalesman.dungeonsgear.DungeonsGear.MOD_ID;
-
+import dev.obscuria.fragmentum.api.registry.Deferred;
+import kotlin.jvm.functions.Function0;
+import net.firefoxsalesman.dungeonsgear.DungeonsGear;
 import net.firefoxsalesman.dungeonsgear.enchantments.armor.chest.ArrowHoarderEnchantment;
 import net.firefoxsalesman.dungeonsgear.enchantments.armor.chest.BagOfSoulsEnchantment;
 import net.firefoxsalesman.dungeonsgear.enchantments.armor.chest.BeastBossEnchantment;
@@ -24,6 +16,7 @@ import net.firefoxsalesman.dungeonsgear.enchantments.armor.chest.FrenziedEnchant
 import net.firefoxsalesman.dungeonsgear.enchantments.armor.chest.HealthSynergyEnchantment;
 import net.firefoxsalesman.dungeonsgear.enchantments.armor.chest.OpulentShieldEnchantment;
 import net.firefoxsalesman.dungeonsgear.enchantments.armor.chest.RecklessEnchantment;
+import net.firefoxsalesman.dungeonsgear.enchantments.armor.chest.RecyclerEnchantment;
 import net.firefoxsalesman.dungeonsgear.enchantments.armor.feet.DodgeEnchantment;
 import net.firefoxsalesman.dungeonsgear.enchantments.armor.feet.RushEnchantment;
 import net.firefoxsalesman.dungeonsgear.enchantments.armor.feet.SpeedSynergyEnchantment;
@@ -102,201 +95,201 @@ import net.firefoxsalesman.dungeonsgear.enchantments.ranged.RollChargeEnchantmen
 import net.firefoxsalesman.dungeonsgear.enchantments.ranged.SuperchargeEnchantment;
 import net.firefoxsalesman.dungeonsgear.enchantments.ranged.TempoTheftEnchantment;
 import net.firefoxsalesman.dungeonsgear.enchantments.ranged.VelocityEnchantment;
+import net.firefoxsalesman.dungeonsgear.enchantments.ranged.VoidShotEnchantment;
 import net.firefoxsalesman.dungeonsgear.enchantments.ranged.WildRageEnchantment;
+import net.firefoxsalesman.dungeonsgear.utilities.GeneralHelper;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.world.item.enchantment.Enchantment;
 
 public class EnchantmentInit {
-	public static final DeferredRegister<Enchantment> ENCHANTMENTS = DeferredRegister
-			.create(ForgeRegistries.ENCHANTMENTS, MOD_ID);
-	public static RegistryObject<AnimaConduitEnchantment> ANIMA_CONDUIT = ENCHANTMENTS.register("anima_conduit",
+	public static Deferred<AnimaConduitEnchantment> ANIMA_CONDUIT = mkEnchantment("anima_conduit",
 			AnimaConduitEnchantment::new);
-	public static RegistryObject<EnigmaResonatorEnchantment> ENIGMA_RESONATOR = ENCHANTMENTS
-			.register("enigma_resonator", EnigmaResonatorEnchantment::new);
-	public static RegistryObject<FuseShotEnchantment> FUSE_SHOT = ENCHANTMENTS.register("fuse_shot",
+	public static Deferred<EnigmaResonatorEnchantment> ENIGMA_RESONATOR = mkEnchantment("enigma_resonator",
+			EnigmaResonatorEnchantment::new);
+	public static Deferred<FuseShotEnchantment> FUSE_SHOT = mkEnchantment("fuse_shot",
 			FuseShotEnchantment::new);
-	public static RegistryObject<GravityEnchantment> GRAVITY = ENCHANTMENTS.register("gravity",
+	public static Deferred<GravityEnchantment> GRAVITY = mkEnchantment("gravity",
 			GravityEnchantment::new);
-	public static RegistryObject<MastersCallEnchantment> MASTERS_CALL = ENCHANTMENTS.register("masters_call",
+	public static Deferred<MastersCallEnchantment> MASTERS_CALL = mkEnchantment("masters_call",
 			MastersCallEnchantment::new);
-	public static RegistryObject<PoisonCloudEnchantment> POISON_CLOUD = ENCHANTMENTS.register("poison_cloud",
+	public static Deferred<PoisonCloudEnchantment> POISON_CLOUD = mkEnchantment("poison_cloud",
 			PoisonCloudEnchantment::new);
-	public static RegistryObject<DynamoEnchantment> DYNAMO = ENCHANTMENTS.register("dynamo",
+	public static Deferred<DynamoEnchantment> DYNAMO = mkEnchantment("dynamo",
 			() -> new DynamoEnchantment());
-	public static RegistryObject<RefreshmentEnchantment> REFRESHMENT = ENCHANTMENTS.register("refreshment",
+	public static Deferred<RefreshmentEnchantment> REFRESHMENT = mkEnchantment("refreshment",
 			RefreshmentEnchantment::new);
-	public static RegistryObject<ArtifactSynergyEnchantment> ARTIFACT_SYNERGY = ENCHANTMENTS
-			.register("artifact_synergy", () -> new ArtifactSynergyEnchantment());
-	public static RegistryObject<ExplodingShotEnchantment> EXPLODING_SHOT = ENCHANTMENTS.register("exploding_shot",
+	public static Deferred<ArtifactSynergyEnchantment> ARTIFACT_SYNERGY = mkEnchantment("artifact_synergy",
+			() -> new ArtifactSynergyEnchantment());
+	public static Deferred<ExplodingShotEnchantment> EXPLODING_SHOT = mkEnchantment("exploding_shot",
 			ExplodingShotEnchantment::new);
-	public static RegistryObject<HarpoonShotEnchantment> HARPOON_SHOT = ENCHANTMENTS.register("harpoon_shot",
+	public static Deferred<HarpoonShotEnchantment> HARPOON_SHOT = mkEnchantment("harpoon_shot",
 			() -> new HarpoonShotEnchantment());
-	public static RegistryObject<FreezingEnchantment> FREEZING = ENCHANTMENTS.register("freezing",
+	public static Deferred<FreezingEnchantment> FREEZING = mkEnchantment("freezing",
 			FreezingEnchantment::new);
-	public static RegistryObject<BusyBeeEnchantment> BUSY_BEE = ENCHANTMENTS.register("busy_bee",
+	public static Deferred<BusyBeeEnchantment> BUSY_BEE = mkEnchantment("busy_bee",
 			BusyBeeEnchantment::new);
-	public static RegistryObject<ChainsEnchantment> CHAINS = ENCHANTMENTS.register("chains",
+	public static Deferred<ChainsEnchantment> CHAINS = mkEnchantment("chains",
 			ChainsEnchantment::new);
-	public static RegistryObject<CommittedEnchantment> COMMITTED = ENCHANTMENTS.register("committed",
+	public static Deferred<CommittedEnchantment> COMMITTED = mkEnchantment("committed",
 			CommittedEnchantment::new);
-	public static RegistryObject<CriticalHitEnchantment> CRITICAL_HIT = ENCHANTMENTS.register("critical_hit",
+	public static Deferred<CriticalHitEnchantment> CRITICAL_HIT = mkEnchantment("critical_hit",
 			CriticalHitEnchantment::new);
-	public static RegistryObject<EchoEnchantment> ECHO = ENCHANTMENTS.register("echo", EchoEnchantment::new);
-	public static RegistryObject<ExplodingEnchantment> EXPLODING = ENCHANTMENTS.register("exploding",
+	public static Deferred<EchoEnchantment> ECHO = mkEnchantment("echo", EchoEnchantment::new);
+	public static Deferred<ExplodingEnchantment> EXPLODING = mkEnchantment("exploding",
 			ExplodingEnchantment::new);
-	public static RegistryObject<GuardingStrikeEnchantment> GUARDING_STRIKE = ENCHANTMENTS
-			.register("guarding_strike", GuardingStrikeEnchantment::new);
-	public static RegistryObject<IllagersBaneEnchantment> ILLAGERS_BANE = ENCHANTMENTS.register("illagers_bane",
+	public static Deferred<GuardingStrikeEnchantment> GUARDING_STRIKE = mkEnchantment("guarding_strike",
+			GuardingStrikeEnchantment::new);
+	public static Deferred<IllagersBaneEnchantment> ILLAGERS_BANE = mkEnchantment("illagers_bane",
 			IllagersBaneEnchantment::new);
-	public static RegistryObject<LeechingEnchantment> LEECHING = ENCHANTMENTS.register("leeching",
+	public static Deferred<LeechingEnchantment> LEECHING = mkEnchantment("leeching",
 			LeechingEnchantment::new);
-	public static RegistryObject<PainCycleEnchantment> PAIN_CYCLE = ENCHANTMENTS.register("pain_cycle",
+	public static Deferred<PainCycleEnchantment> PAIN_CYCLE = mkEnchantment("pain_cycle",
 			PainCycleEnchantment::new);
-	public static RegistryObject<ProspectorEnchantment> PROSPECTOR = ENCHANTMENTS.register("prospector",
+	public static Deferred<ProspectorEnchantment> PROSPECTOR = mkEnchantment("prospector",
 			ProspectorEnchantment::new);
-	public static RegistryObject<RadianceEnchantment> RADIANCE = ENCHANTMENTS.register("radiance",
+	public static Deferred<RadianceEnchantment> RADIANCE = mkEnchantment("radiance",
 			RadianceEnchantment::new);
-	public static RegistryObject<RampagingEnchantment> RAMPAGING = ENCHANTMENTS.register("rampaging",
+	public static Deferred<RampagingEnchantment> RAMPAGING = mkEnchantment("rampaging",
 			RampagingEnchantment::new);
-	public static RegistryObject<RushdownEnchantment> RUSHDOWN = ENCHANTMENTS.register("rushdown",
+	public static Deferred<RushdownEnchantment> RUSHDOWN = mkEnchantment("rushdown",
 			RushdownEnchantment::new);
-	public static RegistryObject<ShockwaveEnchantment> SHOCKWAVE = ENCHANTMENTS.register("shockwave",
+	public static Deferred<ShockwaveEnchantment> SHOCKWAVE = mkEnchantment("shockwave",
 			ShockwaveEnchantment::new);
-	public static RegistryObject<SoulSiphonEnchantment> SOUL_SIPHON = ENCHANTMENTS.register("soul_siphon",
+	public static Deferred<SoulSiphonEnchantment> SOUL_SIPHON = mkEnchantment("soul_siphon",
 			SoulSiphonEnchantment::new);
-	public static RegistryObject<StunningEnchantment> STUNNING = ENCHANTMENTS.register("stunning",
+	public static Deferred<StunningEnchantment> STUNNING = mkEnchantment("stunning",
 			StunningEnchantment::new);
-	public static RegistryObject<SwirlingEnchantment> SWIRLING = ENCHANTMENTS.register("swirling",
+	public static Deferred<SwirlingEnchantment> SWIRLING = mkEnchantment("swirling",
 			SwirlingEnchantment::new);
-	public static RegistryObject<ThunderingEnchantment> THUNDERING = ENCHANTMENTS.register("thundering",
+	public static Deferred<ThunderingEnchantment> THUNDERING = mkEnchantment("thundering",
 			ThunderingEnchantment::new);
-	public static RegistryObject<UnchantingEnchantment> UNCHANTING = ENCHANTMENTS.register("unchanting",
+	public static Deferred<UnchantingEnchantment> UNCHANTING = mkEnchantment("unchanting",
 			UnchantingEnchantment::new);
-	public static RegistryObject<VoidStrikeEnchantment> VOID_STRIKE = ENCHANTMENTS.register("void_strike",
+	public static Deferred<VoidStrikeEnchantment> VOID_STRIKE = mkEnchantment("void_strike",
 			VoidStrikeEnchantment::new);
-	public static RegistryObject<WeakeningEnchantment> WEAKENING = ENCHANTMENTS.register("weakening",
+	public static Deferred<WeakeningEnchantment> WEAKENING = mkEnchantment("weakening",
 			WeakeningEnchantment::new);
-	public static RegistryObject<AccelerateEnchantment> ACCELERATE = ENCHANTMENTS.register("accelerate",
+	public static Deferred<AccelerateEnchantment> ACCELERATE = mkEnchantment("accelerate",
 			AccelerateEnchantment::new);
-	public static RegistryObject<BonusShotEnchantment> BONUS_SHOT = ENCHANTMENTS.register("bonus_shot",
+	public static Deferred<BonusShotEnchantment> BONUS_SHOT = mkEnchantment("bonus_shot",
 			BonusShotEnchantment::new);
-	public static RegistryObject<BurstBowstringEnchantment> BURST_BOWSTRING = ENCHANTMENTS
-			.register("burst_bowstring", () -> new BurstBowstringEnchantment());
+	public static Deferred<BurstBowstringEnchantment> BURST_BOWSTRING = mkEnchantment("burst_bowstring",
+			() -> new BurstBowstringEnchantment());
 
-	public static RegistryObject<ChainReactionEnchantment> CHAIN_REACTION = ENCHANTMENTS.register("chain_reaction",
+	public static Deferred<ChainReactionEnchantment> CHAIN_REACTION = mkEnchantment("chain_reaction",
 			ChainReactionEnchantment::new);
-	public static RegistryObject<CooldownShotEnchantment> COOLDOWN_SHOT = ENCHANTMENTS.register("cooldown_shot",
+	public static Deferred<CooldownShotEnchantment> COOLDOWN_SHOT = mkEnchantment("cooldown_shot",
 			CooldownShotEnchantment::new);
-	public static RegistryObject<FreezingShotEnchantment> FREEZING_SHOT = ENCHANTMENTS.register("freezing_shot",
+	public static Deferred<FreezingShotEnchantment> FREEZING_SHOT = mkEnchantment("freezing_shot",
 			FreezingShotEnchantment::new);
-	public static RegistryObject<GaleShotEnchantment> GALE_SHOT = ENCHANTMENTS.register("gale_shot",
+	public static Deferred<GaleShotEnchantment> GALE_SHOT = mkEnchantment("gale_shot",
 			GaleShotEnchantment::new);
-	public static RegistryObject<GravityShotEnchantment> GRAVITY_SHOT = ENCHANTMENTS.register("gravity_shot",
+	public static Deferred<GravityShotEnchantment> GRAVITY_SHOT = mkEnchantment("gravity_shot",
 			GravityShotEnchantment::new);
-	public static RegistryObject<GrowingEnchantment> GROWING = ENCHANTMENTS.register("growing",
+	public static Deferred<GrowingEnchantment> GROWING = mkEnchantment("growing",
 			GrowingEnchantment::new);
-	public static RegistryObject<OverchargeEnchantment> OVERCHARGE = ENCHANTMENTS.register("overcharge",
+	public static Deferred<OverchargeEnchantment> OVERCHARGE = mkEnchantment("overcharge",
 			OverchargeEnchantment::new);
-	public static RegistryObject<RadianceShotEnchantment> RADIANCE_SHOT = ENCHANTMENTS.register("radiance_shot",
+	public static Deferred<RadianceShotEnchantment> RADIANCE_SHOT = mkEnchantment("radiance_shot",
 			RadianceShotEnchantment::new);
-	public static RegistryObject<ReplenishEnchantment> REPLENISH = ENCHANTMENTS.register("replenish",
+	public static Deferred<ReplenishEnchantment> REPLENISH = mkEnchantment("replenish",
 			ReplenishEnchantment::new);
-	public static RegistryObject<RicochetEnchantment> RICOCHET = ENCHANTMENTS.register("ricochet",
+	public static Deferred<RicochetEnchantment> RICOCHET = mkEnchantment("ricochet",
 			RicochetEnchantment::new);
-	public static RegistryObject<RollChargeEnchantment> ROLL_CHARGE = ENCHANTMENTS.register("roll_charge",
+	public static Deferred<RollChargeEnchantment> ROLL_CHARGE = mkEnchantment("roll_charge",
 			() -> new RollChargeEnchantment());
 
-	public static RegistryObject<SuperchargeEnchantment> SUPERCHARGE = ENCHANTMENTS.register("supercharge",
+	public static Deferred<SuperchargeEnchantment> SUPERCHARGE = mkEnchantment("supercharge",
 			SuperchargeEnchantment::new);
-	public static RegistryObject<TempoTheftEnchantment> TEMPO_THEFT = ENCHANTMENTS.register("tempo_theft",
+	public static Deferred<TempoTheftEnchantment> TEMPO_THEFT = mkEnchantment("tempo_theft",
 			TempoTheftEnchantment::new);
-	public static RegistryObject<VelocityEnchantment> VELOCITY = ENCHANTMENTS.register("velocity",
+	public static Deferred<VelocityEnchantment> VELOCITY = mkEnchantment("velocity",
 			VelocityEnchantment::new);
-	public static RegistryObject<VoidShotEnchantment> VOID_SHOT = ENCHANTMENTS.register("void_shot",
+	public static Deferred<VoidShotEnchantment> VOID_SHOT = mkEnchantment("void_shot",
 			VoidShotEnchantment::new);
-	public static RegistryObject<WildRageEnchantment> WILD_RAGE = ENCHANTMENTS.register("wild_rage",
-			() -> new WildRageEnchantment());
+	public static Deferred<WildRageEnchantment> WILD_RAGE = mkEnchantment("wild_rage", WildRageEnchantment::new);
 
-	public static RegistryObject<AcrobatEnchantment> ACROBAT = ENCHANTMENTS.register("acrobat",
-			() -> new AcrobatEnchantment());
-	public static RegistryObject<BagOfSoulsEnchantment> BAG_OF_SOULS = ENCHANTMENTS.register("bag_of_souls",
+	public static Deferred<AcrobatEnchantment> ACROBAT = mkEnchantment("acrobat", AcrobatEnchantment::new);
+	public static Deferred<BagOfSoulsEnchantment> BAG_OF_SOULS = mkEnchantment("bag_of_souls",
 			BagOfSoulsEnchantment::new);
-	public static RegistryObject<BeastBossEnchantment> BEAST_BOSS = ENCHANTMENTS.register("beast_boss",
+	public static Deferred<BeastBossEnchantment> BEAST_BOSS = mkEnchantment("beast_boss",
 			BeastBossEnchantment::new);
-	public static RegistryObject<BeehiveEnchantment> BEEHIVE = ENCHANTMENTS.register("beehive",
-			BeehiveEnchantment::new);
-	public static RegistryObject<CowardiceEnchantment> COWARDICE = ENCHANTMENTS.register("cowardice",
-			CowardiceEnchantment::new);
-	public static RegistryObject<DeathBarterEnchantment> DEATH_BARTER = ENCHANTMENTS.register("death_barter",
+	public static Deferred<BeehiveEnchantment> BEEHIVE = mkEnchantment("beehive", BeehiveEnchantment::new);
+	public static Deferred<CowardiceEnchantment> COWARDICE = mkEnchantment("cowardice", CowardiceEnchantment::new);
+	public static Deferred<DeathBarterEnchantment> DEATH_BARTER = mkEnchantment("death_barter",
 			DeathBarterEnchantment::new);
-	public static RegistryObject<DeflectEnchantment> DEFLECT = ENCHANTMENTS.register("deflect",
-			DeflectEnchantment::new);
-	public static RegistryObject<ElectrifiedEnchantment> ELECTRIFIED = ENCHANTMENTS.register("electrified",
-			() -> new ElectrifiedEnchantment());
-	public static RegistryObject<FinalShoutEnchantment> FINAL_SHOUT = ENCHANTMENTS.register("final_shout",
+	public static Deferred<DeflectEnchantment> DEFLECT = mkEnchantment("deflect", DeflectEnchantment::new);
+	public static Deferred<ElectrifiedEnchantment> ELECTRIFIED = mkEnchantment("electrified",
+			ElectrifiedEnchantment::new);
+	public static Deferred<FinalShoutEnchantment> FINAL_SHOUT = mkEnchantment("final_shout",
 			FinalShoutEnchantment::new);
-	public static RegistryObject<FortuneOfTheSeaEnchantment> FORTUNE_OF_THE_SEA = ENCHANTMENTS
-			.register("fortune_of_the_sea", FortuneOfTheSeaEnchantment::new);
-	public static RegistryObject<FrenziedEnchantment> FRENZIED = ENCHANTMENTS.register("frenzied",
-			FrenziedEnchantment::new);
-	public static RegistryObject<HealthSynergyEnchantment> HEALTH_SYNERGY = ENCHANTMENTS.register("health_synergy",
+	public static Deferred<FortuneOfTheSeaEnchantment> FORTUNE_OF_THE_SEA = mkEnchantment("fortune_of_the_sea",
+			FortuneOfTheSeaEnchantment::new);
+	public static Deferred<FrenziedEnchantment> FRENZIED = mkEnchantment("frenzied", FrenziedEnchantment::new);
+	public static Deferred<HealthSynergyEnchantment> HEALTH_SYNERGY = mkEnchantment("health_synergy",
 			HealthSynergyEnchantment::new);
-	public static RegistryObject<OpulentShieldEnchantment> OPULENT_SHIELD = ENCHANTMENTS.register("opulent_shield",
+	public static Deferred<OpulentShieldEnchantment> OPULENT_SHIELD = mkEnchantment("opulent_shield",
 			OpulentShieldEnchantment::new);
-	public static RegistryObject<RecklessEnchantment> RECKLESS = ENCHANTMENTS.register("reckless",
+	public static Deferred<RecklessEnchantment> RECKLESS = mkEnchantment("reckless",
 			RecklessEnchantment::new);
-	public static RegistryObject<RecyclerEnchantment> RECYCLER = ENCHANTMENTS.register("recycler",
+	public static Deferred<RecyclerEnchantment> RECYCLER = mkEnchantment("recycler",
 			() -> new RecyclerEnchantment());
-	public static RegistryObject<DodgeEnchantment> DODGE = ENCHANTMENTS.register("dodge", DodgeEnchantment::new);
-	public static RegistryObject<RushEnchantment> RUSH = ENCHANTMENTS.register("rush", RushEnchantment::new);
-	public static RegistryObject<SpeedSynergyEnchantment> SPEED_SYNERGY = ENCHANTMENTS.register("speed_synergy",
+	public static Deferred<DodgeEnchantment> DODGE = mkEnchantment("dodge", DodgeEnchantment::new);
+	public static Deferred<RushEnchantment> RUSH = mkEnchantment("rush", RushEnchantment::new);
+	public static Deferred<SpeedSynergyEnchantment> SPEED_SYNERGY = mkEnchantment("speed_synergy",
 			SpeedSynergyEnchantment::new);
-	public static RegistryObject<VoidDodgeEnchantment> VOID_DODGE = ENCHANTMENTS.register("void_dodge",
+	public static Deferred<VoidDodgeEnchantment> VOID_DODGE = mkEnchantment("void_dodge",
 			VoidDodgeEnchantment::new);
-	public static RegistryObject<ArrowHoarderEnchantment> ARROW_HOARDER = ENCHANTMENTS.register("arrow_hoarder",
+	public static Deferred<ArrowHoarderEnchantment> ARROW_HOARDER = mkEnchantment("arrow_hoarder",
 			() -> new ArrowHoarderEnchantment());
-	public static RegistryObject<BeastBurstEnchantment> BEAST_BURST = ENCHANTMENTS.register("beast_burst",
+	public static Deferred<BeastBurstEnchantment> BEAST_BURST = mkEnchantment("beast_burst",
 			BeastBurstEnchantment::new);
-	public static RegistryObject<BeastSurgeEnchantment> BEAST_SURGE = ENCHANTMENTS.register("beast_surge",
+	public static Deferred<BeastSurgeEnchantment> BEAST_SURGE = mkEnchantment("beast_surge",
 			BeastSurgeEnchantment::new);
-	public static RegistryObject<CooldownEnchantment> COOLDOWN = ENCHANTMENTS.register("cooldown",
+	public static Deferred<CooldownEnchantment> COOLDOWN = mkEnchantment("cooldown",
 			CooldownEnchantment::new);
-	public static RegistryObject<FireFocusEnchantment> FIRE_FOCUS = ENCHANTMENTS.register("fire_focus",
+	public static Deferred<FireFocusEnchantment> FIRE_FOCUS = mkEnchantment("fire_focus",
 			FireFocusEnchantment::new);
-	public static RegistryObject<FireTrailEnchantment> FIRE_TRAIL = ENCHANTMENTS.register("fire_trail",
+	public static Deferred<FireTrailEnchantment> FIRE_TRAIL = mkEnchantment("fire_trail",
 			() -> new FireTrailEnchantment());
-	public static RegistryObject<LightningFocusEnchantment> LIGHTNING_FOCUS = ENCHANTMENTS
-			.register("lightning_focus", LightningFocusEnchantment::new);
-	public static RegistryObject<MultiRollEnchantment> MULTI_ROLL = ENCHANTMENTS.register("multi_roll",
+	public static Deferred<LightningFocusEnchantment> LIGHTNING_FOCUS = mkEnchantment("lightning_focus",
+			LightningFocusEnchantment::new);
+	public static Deferred<MultiRollEnchantment> MULTI_ROLL = mkEnchantment("multi_roll",
 			() -> new MultiRollEnchantment());
-	public static RegistryObject<PoisonFocusEnchantment> POISON_FOCUS = ENCHANTMENTS.register("poison_focus",
+	public static Deferred<PoisonFocusEnchantment> POISON_FOCUS = mkEnchantment("poison_focus",
 			PoisonFocusEnchantment::new);
-	public static RegistryObject<PotionBarrierEnchantment> POTION_BARRIER = ENCHANTMENTS.register("potion_barrier",
+	public static Deferred<PotionBarrierEnchantment> POTION_BARRIER = mkEnchantment("potion_barrier",
 			PotionBarrierEnchantment::new);
-	public static RegistryObject<SoulFocusEnchantment> SOUL_FOCUS = ENCHANTMENTS.register("soul_focus",
+	public static Deferred<SoulFocusEnchantment> SOUL_FOCUS = mkEnchantment("soul_focus",
 			SoulFocusEnchantment::new);
-	public static RegistryObject<AltruisticEnchantment> ALTRUISTIC = ENCHANTMENTS.register("altruistic",
+	public static Deferred<AltruisticEnchantment> ALTRUISTIC = mkEnchantment("altruistic",
 			AltruisticEnchantment::new);
-	public static RegistryObject<BurningEnchantment> BURNING = ENCHANTMENTS.register("burning",
+	public static Deferred<BurningEnchantment> BURNING = mkEnchantment("burning",
 			BurningEnchantment::new);
-	public static RegistryObject<ChillingEnchantment> CHILLING = ENCHANTMENTS.register("chilling",
+	public static Deferred<ChillingEnchantment> CHILLING = mkEnchantment("chilling",
 			ChillingEnchantment::new);
-	public static RegistryObject<GravityPulseEnchantment> GRAVITY_PULSE = ENCHANTMENTS.register("gravity_pulse",
+	public static Deferred<GravityPulseEnchantment> GRAVITY_PULSE = mkEnchantment("gravity_pulse",
 			GravityPulseEnchantment::new);
-	public static RegistryObject<LifeStealAuraEnchantment> LIFE_STEAL_AURA = ENCHANTMENTS
-			.register("life_steal_aura", LifeStealAuraEnchantment::new);
-	public static RegistryObject<MeleeAuraEnchantment> MELEE_AURA = ENCHANTMENTS.register("melee_aura",
+	public static Deferred<LifeStealAuraEnchantment> LIFE_STEAL_AURA = mkEnchantment("life_steal_aura",
+			LifeStealAuraEnchantment::new);
+	public static Deferred<MeleeAuraEnchantment> MELEE_AURA = mkEnchantment("melee_aura",
 			MeleeAuraEnchantment::new);
-	public static RegistryObject<PotionAuraEnchantment> POTION_AURA = ENCHANTMENTS.register("potion_aura",
+	public static Deferred<PotionAuraEnchantment> POTION_AURA = mkEnchantment("potion_aura",
 			PotionAuraEnchantment::new);
-	public static RegistryObject<SnowballEnchantment> SNOWBALL = ENCHANTMENTS.register("snowball",
+	public static Deferred<SnowballEnchantment> SNOWBALL = mkEnchantment("snowball",
 			SnowballEnchantment::new);
-	public static RegistryObject<SwiftfootedEnchantment> SWIFTFOOTED = ENCHANTMENTS.register("swiftfooted",
+	public static Deferred<SwiftfootedEnchantment> SWIFTFOOTED = mkEnchantment("swiftfooted",
 			() -> new SwiftfootedEnchantment());
-	public static RegistryObject<TumblebeeEnchantment> TUMBLEBEE = ENCHANTMENTS.register("tumblebee",
+	public static Deferred<TumblebeeEnchantment> TUMBLEBEE = mkEnchantment("tumblebee",
 			() -> new TumblebeeEnchantment());
-	public static RegistryObject<SpeedAuraEnchantment> SPEED_AURA = ENCHANTMENTS.register("speed_aura",
+	public static Deferred<SpeedAuraEnchantment> SPEED_AURA = mkEnchantment("speed_aura",
 			SpeedAuraEnchantment::new);
 
-	public static void register(IEventBus event) {
-		ENCHANTMENTS.register(event);
+	private static <T extends Enchantment> Deferred<T> mkEnchantment(String name, Function0<T> fn) {
+		return DungeonsGear.REGISTRAR.register(Registries.ENCHANTMENT, GeneralHelper.modLoc(name), fn)
+				.as();
+	}
+
+	public static void init() {
 	}
 }

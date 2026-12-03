@@ -71,7 +71,7 @@ public class DungeonsGear {
 		FMLJavaModLoadingContext.get().getModEventBus().addListener(this::initEntityTypeAttributes);
 		ItemInit.init();
 		MobEffectInit.init();
-		EnchantmentInit.register(modEventBus);
+		EnchantmentInit.init();
 		ModLootFunctionTypes.register(modEventBus);
 
 		GeneralHelper.PARCOOL.runIfLoaded(() -> () -> new ParcoolEvents().register());
